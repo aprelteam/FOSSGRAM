@@ -99,10 +99,12 @@ dependencies {
     implementation 'org.osmdroid:osmdroid-android:6.1.14'
 
 // ExteraGram plugin system dependencies
-    implementation 'com.chaquo.python:gradle:17.0.2'
     implementation 'com.exteragram.hook:hook-core:1.0.0'
     implementation 'com.exteragram.hook.thirdparty:lsplant:6.4-extera.8'
     implementation 'com.exteragram:shadowhook:1.0.0'
+
+    // ChaquoPy Python plugin support - applied via Gradle plugin
+    // implementation 'com.chaquo.python:gradle:17.0.2'
 
     // Built from TMessagesProj_Modules/media (included build, see settings.gradle).
     def media3Version = '1.11.1'
