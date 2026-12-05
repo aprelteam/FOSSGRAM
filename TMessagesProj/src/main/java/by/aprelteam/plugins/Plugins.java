@@ -56,9 +56,18 @@ public final class Plugins {
      * check is stable. Falls back to reflectively reading
      * {@code PLUGINS_ENABLED} if a kept field happens to exist.</p>
      */
+    /** Set by the app module (compile-time reference keeps BuildConfig.PLUGINS_ENABLED from R8 stripping). */
+    private static volatile boolean compiledInFlag;
+
+    /** App module calls this with BuildConfig.PLUGINS_ENABLED before app start. */
+    public static void setPluginSupportCompiledIn(boolean compiledIn) {
+        compiledInFlag = compiledIn;
+    }
+
     public static boolean isCompiledIn() {
         // No package-name check: both builds share applicationId; difference is PLUGINS_ENABLED only.
-        // BuildConfig field is kept via proguard; read reflectively (library can't see app BuildConfig).
+        if (compiledInFlag) return true;
+        // Fallback reflective read (field also kept via proguard).
         try {
             Class<?> bc = Class.forName(PluginConstants.APP_BUILD_CONFIG_CLASS);
             return bc.getField(PluginConstants.BUILD_CONFIG_FLAG).getBoolean(null);
