@@ -766,13 +766,11 @@
 
         <meta-data android:name="android.max_aspect" android:value="2.5" />
 
-        <!-- FOSSGRAM plugin SDK (by.aprelteam.fossgram.plugins). .meow is an alias for every plugin format. -->
-        <activity
-            android:name="by.aprelteam.fossgram.plugins.PluginImportActivity"
+            </application>
+</manifest>
             android:exported="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
+                </application>
+</manifest>
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
