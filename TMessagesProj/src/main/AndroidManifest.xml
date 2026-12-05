@@ -360,6 +360,71 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
+
+        <!-- ExteraGram plugin system activities -->
+        <activity
+            android:name="by.aprelteam.fossgram.plugins.PluginImportActivity"
+            android:exported="true"
+            android:theme="@style/Theme.TMessages.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="*/*"/>
+                <data android:pathPattern=".*\\.meow$"/>
+                <data android:pathPattern=".*\\.plugin$"/>
+                <data android:pathPattern=".*\\.elyx$"/>
+                <data android:pathPattern=".*\\.eaf$"/>
+                <data android:pathPattern=".*\\.elyx.zip$"/>
+                <data android:pathPattern=".*\\.eaf.zip$"/>
+                <data android:pathPattern=".*\\.plugin.zip$"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="by.aprelteam.fossgram.plugins.PluginsActivity"
+            android:exported="true"
+            android:theme="@style/Theme.TMessages.Start"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode|smallestScreenSize|screenLayout">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="*/*"/>
+                <data android:pathPattern=".*\\.meow$"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="by.aprelteam.fossgram.plugins.PluginSettingsActivity"
+            android:exported="true"
+            android:theme="@style/Theme.TMessages.Start"
+            android:parentActivityName="by.aprelteam.fossgram.plugins.PluginsActivity">
+            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="by.aprelteam.fossgram.plugins.PluginsInfoActivity"
+            android:exported="true"
+            android:theme="@style/Theme.TMessages.Start"
+            android:parentActivityName="by.aprelteam.fossgram.plugins.PluginsActivity">
+            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
         <activity
             android:name="org.telegram.ui.ChatsWidgetConfigActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"

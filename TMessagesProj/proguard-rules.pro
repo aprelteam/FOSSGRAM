@@ -48,6 +48,16 @@
 -keep class org.telegram.messenger.voip.* { *; }
 -keep class org.telegram.SQLite.** { *; }
 -keep class org.telegram.tgnet.ConnectionsManager { *; }
+
+# ExteraGram plugin system - keep all plugin classes from being removed/minified
+-keep class by.aprelteam.fossgram.plugins.** { *; }
+-keepclassmembers class by.aprelteam.fossgram.plugins.** { *; }
+-keepclasseswithmembers class by.aprelteam.fossgram.plugins.** { *; }
+-keepclassmembers class by.aprelteam.fossgram.plugins.PluginImportActivity { *; }
+-keepclassmembers class by.aprelteam.fossgram.plugins.PluginsActivity { *; }
+-keepclassmembers class by.aprelteam.fossgram.plugins.PluginSettingsActivity { *; }
+-keepclassmembers class by.aprelteam.fossgram.plugins.PluginsInfoActivity { *; }
+-keep enum by.aprelteam.fossgram.plugins.PluginType { *; }
 -keep class org.telegram.tgnet.NativeByteBuffer { *; }
 -keep class org.telegram.tgnet.RequestTimeDelegate { *; }
 -keep class org.telegram.tgnet.RequestDelegate { *; }
