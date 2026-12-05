@@ -48,11 +48,28 @@ public final class Plugins {
     /* Compile-time + runtime availability                                 */
     /* ------------------------------------------------------------------ */
 
-    /** True if this APK was built with plugin support (plugin flavor). */
+    /**
+     * True if this APK was built with plugin support (plugin flavor).
+     *
+     * <p>Does NOT rely on a R8-kept {@code BuildConfig} field: the plugin
+     * flavor uses {@code applicationIdSuffix=".plugins"}, so a package-name
+     * check is stable. Falls back to reflectively reading
+     * {@code PLUGINS_ENABLED} if a kept field happens to exist.</p>
+     */
     public static boolean isCompiledIn() {
+        // Primary: plugin flavor applicationId suffix.
+        Context c = appContext;
         try {
-            Class<?> c = Class.forName(PluginConstants.APP_BUILD_CONFIG_CLASS);
-            return c.getField(PluginConstants.BUILD_CONFIG_FLAG).getBoolean(null);
+            if (c != null && c.getPackageName() != null
+                    && c.getPackageName().endsWith(PluginConstants.PLUGINS_APP_SUFFIX)) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        // Fallback: reflective BuildConfig flag (may be stripped by R8).
+        try {
+            Class<?> bc = Class.forName(PluginConstants.APP_BUILD_CONFIG_CLASS);
+            return bc.getField(PluginConstants.BUILD_CONFIG_FLAG).getBoolean(null);
         } catch (Throwable t) {
             return false;
         }

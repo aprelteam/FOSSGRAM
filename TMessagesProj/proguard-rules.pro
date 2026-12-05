@@ -102,3 +102,10 @@
 -dontwarn org.osmdroid.tileprovider.modules.NetworkAvailabliltyCheck
 # Osmdroid
 -dontwarn org.osmdroid.**
+
+# FOSSGRAM plugin support: keep generated BuildConfig fields read reflectively
+-keep public class org.telegram.messenger.regular.BuildConfig { *; }
+-keepclassmembers class org.telegram.messenger.regular.BuildConfig { *; }
+-keep public class by.aprelteam.plugins.Plugin { *; }
+-keep public class * implements by.aprelteam.plugins.Plugin { *; }
+
