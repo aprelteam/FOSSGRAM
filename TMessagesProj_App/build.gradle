@@ -1,8 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.telegram.build-app-plugin'
 
-apply from: file(com.chaquo.python.gradle.getPluginApplyPath())
-
 repositories {
     mavenCentral()
     google()
