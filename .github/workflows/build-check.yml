@@ -71,3 +71,17 @@ jobs:
             -PRELEASE_KEY_ALIAS="${RELEASE_KEY_ALIAS:-dummy}" \
             :TMessagesProj_App:assembleAfatRelease \
             :TMessagesProj_App:assembleAfatPluginsRelease
+
+      - name: Upload standard APK (check artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: fossgram-check-standard
+          path: TMessagesProj_App/build/outputs/apk/afat/release/*.apk
+          if-no-files-found: error
+
+      - name: Upload plugins APK (check artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: fossgram-check-plugins
+          path: TMessagesProj_App/build/outputs/apk/afatPlugins/release/*.apk
+          if-no-files-found: error
