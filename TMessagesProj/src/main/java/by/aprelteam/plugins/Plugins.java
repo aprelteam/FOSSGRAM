@@ -41,7 +41,7 @@ public final class Plugins {
         final PluginHook hook;
         final String ownerId;
         RegisteredHook(PluginHook hook, String ownerId) { this.hook = hook; this.ownerId = ownerId; }
-        PluginContext ownerContext() { return ownerContext(ownerId); }
+        PluginContext ownerContext() { return Plugins.ownerContext(ownerId); }
     }
 
     /* ------------------------------------------------------------------ */
