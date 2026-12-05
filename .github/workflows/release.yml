@@ -105,7 +105,7 @@ jobs:
           APK=$(ls *.apk | head -n1)
           NAME=$(grep -m1 '^APP_VERSION_NAME=' ../../../../../../gradle.properties | cut -d= -f2)
           CODE=$(grep -m1 '^APP_VERSION_CODE=' ../../../../../../gradle.properties | cut -d= -f2)
-          mv "$APK" "FOSSGRAM Plugins v${NAME} (${CODE}).apk"
+          mv "$APK" "FOSSGRAM v${NAME} (${CODE}) - plugin alpha.apk"
 
       - name: Upload signed artifacts
         uses: actions/upload-artifact@v4
