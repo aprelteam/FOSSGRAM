@@ -185,6 +185,7 @@ android {
 
     buildFeatures {
         buildConfig = true
+        resValues = true
     }
     namespace 'org.telegram.messenger.regular'
 
