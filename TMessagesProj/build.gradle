@@ -4,7 +4,7 @@ apply plugin: 'com.android.library'
 apply plugin: 'org.telegram.build-plugin'
 apply plugin: 'idea'
 
-apply from: com.chaquo.python.gradle.getPluginApplyPath()
+apply from: new java.io.File(com.chaquo.python.gradle.getPluginApplyPath())
 
 idea {
     module {
