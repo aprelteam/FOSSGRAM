@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 /** Minimal, stable description of a message about to be sent. */
 public final class SendMessageParams {

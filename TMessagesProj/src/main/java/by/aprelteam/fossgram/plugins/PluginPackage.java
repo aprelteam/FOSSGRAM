@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 import android.util.Log;
 

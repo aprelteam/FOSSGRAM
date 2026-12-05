@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 import java.util.Collections;
 import java.util.List;

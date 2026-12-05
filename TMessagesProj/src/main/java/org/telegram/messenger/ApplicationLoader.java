@@ -308,9 +308,9 @@ public class ApplicationLoader extends Application {
             return;
         }
 
-        // FOSSGRAM plugin SDK (by.aprelteam.plugins): no-op in non-plugin builds.
+        // FOSSGRAM plugin SDK (by.aprelteam.fossgram.plugins): no-op in non-plugin builds.
         try {
-            by.aprelteam.plugins.Plugins.init(applicationContext);
+            by.aprelteam.fossgram.plugins.Plugins.init(applicationContext);
         } catch (Throwable pluginInitError) {
             // never let plugins break app startup
         }
@@ -357,7 +357,7 @@ public class ApplicationLoader extends Application {
         }
 
         try {
-            by.aprelteam.plugins.Plugins.fireAppStart();
+            by.aprelteam.fossgram.plugins.Plugins.fireAppStart();
         } catch (Throwable ignore) {
         }
         new ForegroundDetector(this) {

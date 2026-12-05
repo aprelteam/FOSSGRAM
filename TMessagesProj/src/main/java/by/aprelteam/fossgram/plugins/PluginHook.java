@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 /** A named hook a plugin can register. */
 public interface PluginHook {

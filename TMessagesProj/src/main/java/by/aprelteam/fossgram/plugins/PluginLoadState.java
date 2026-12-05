@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 /** Runtime state of an installed plugin. */
 public enum PluginLoadState {

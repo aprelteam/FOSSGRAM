@@ -701,9 +701,9 @@
 
         <meta-data android:name="android.max_aspect" android:value="2.5" />
 
-        <!-- FOSSGRAM plugin SDK (by.aprelteam.plugins). .meow is an alias for every plugin format. -->
+        <!-- FOSSGRAM plugin SDK (by.aprelteam.fossgram.plugins). .meow is an alias for every plugin format. -->
         <activity
-            android:name="by.aprelteam.plugins.PluginImportActivity"
+            android:name="by.aprelteam.fossgram.plugins.PluginImportActivity"
             android:exported="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>

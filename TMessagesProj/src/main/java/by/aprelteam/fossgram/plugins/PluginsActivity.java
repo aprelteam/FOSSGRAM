@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 import android.app.Activity;
 import android.content.Context;
@@ -31,7 +31,7 @@ import java.util.List;
  *
  * <p>One master toggle enables/disables plugin support; below it the list of
  * installed plugins, an import button, and the supported formats. Lives in
- * {@code by.aprelteam.plugins}; no vendor branding.</p>
+ * {@code by.aprelteam.fossgram.plugins}; no vendor branding.</p>
  */
 public class PluginsActivity extends BaseFragment {
 

@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -18,7 +18,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * Static facade for the FOSSGRAM plugin system.
  *
- * <p>Everything lives under {@code by.aprelteam.plugins}; no other fork or
+ * <p>Everything lives under {@code by.aprelteam.fossgram.plugins}; no other fork or
  * vendor namespace is used. Core app touch-points are intentionally tiny so
  * pulling in a new Telegram release only needs re-applying a couple of
  * one-line hooks.</p>

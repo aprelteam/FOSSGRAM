@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 /**
  * Result a hook returns. Mirrors the classic strategy set

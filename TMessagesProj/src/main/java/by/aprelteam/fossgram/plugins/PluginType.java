@@ -1,4 +1,4 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 /** What kind of plugin a package provides. */
 public enum PluginType {

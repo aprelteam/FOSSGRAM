@@ -1,15 +1,10 @@
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
-
-import org.telegram.messenger.R;
-
-import java.io.File;
-import java.io.InputStream;
 
 /**
  * Exported entry point so a plugin file (`.plugin`, `.meow`, `.elyx`, `.eaf`,
@@ -43,24 +38,25 @@ public class PluginImportActivity extends Activity {
             String name = queryDisplayName(uri);
             // scheme "file"
             if ("file".equals(uri.getScheme()) && uri.getPath() != null) {
-                File f = new File(uri.getPath());
+                java.io.File f = new java.io.File(uri.getPath());
                 if (name == null) name = f.getName();
                 PluginRegistry.Entry e = Plugins.install(getApplicationContext(), f);
-                toast(e);
+                toast(e != null);
                 return;
             }
-            try (InputStream in = getContentResolver().openInputStream(uri)) {
-                if (in == null) { toast(null); return; }
+            try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                if (in == null) { toast(false); return; }
                 PluginRegistry.Entry e = Plugins.installFromStream(getApplicationContext(), in, name != null ? name : "plugin.plugin");
-                toast(e);
+                toast(e != null);
             }
         } catch (Throwable t) {
-            toast(null);
+            toast(false);
         }
     }
 
-    private void toast(PluginRegistry.Entry e) {
-        int msg = e != null ? R.string.PluginsImported : R.string.PluginsImportFailed;
+    private void toast(boolean ok) {
+        // No string-resource dependency: avoid Resources.NotFoundException under resource shrinking.
+        String msg = ok ? "Плагин установлен" : "Не удалось установить плагин";
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
 

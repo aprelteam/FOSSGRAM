@@ -1,11 +1,11 @@
 /*
  * FOSSGRAM plugin SDK.
  *
- * Clean-room plugin framework living entirely under {@code by.aprelteam.plugins}.
+ * Clean-room plugin framework living entirely under {@code by.aprelteam.fossgram.plugins}.
  * No references to any other fork; nothing here depends on Telegram core
  * beyond the Android framework and org.json.
  */
-package by.aprelteam.plugins;
+package by.aprelteam.fossgram.plugins;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -17,7 +17,7 @@ public final class PluginConstants {
     }
 
     /** Package every plugin SDK class lives in. */
-    public static final String PLUGINS_PACKAGE = "by.aprelteam.plugins";
+    public static final String PLUGINS_PACKAGE = "by.aprelteam.fossgram.plugins";
 
     /** FOSSGRAM app package. */
     public static final String APP_PACKAGE = "by.aprelteam.fossgram";
@@ -122,7 +122,7 @@ public final class PluginConstants {
     /* Master preferences.                                                 */
     /* ------------------------------------------------------------------ */
 
-    public static final String PREFS_NAME = "by.aprelteam.plugins";
+    public static final String PREFS_NAME = "by.aprelteam.fossgram.plugins";
     public static final String PREF_PLUGINS_ENABLED = "plugins_enabled";
     public static final boolean PLUGINS_ENABLED_DEFAULT = true;
 
