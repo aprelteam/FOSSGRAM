@@ -3,7 +3,7 @@ name: Build check (no release)
 on:
   workflow_dispatch:
   push:
-    branches: [ plugins ]
+    branches: [ main ]
 
 permissions:
   contents: read
