@@ -1,4 +1,4 @@
-NOTE: Telegram can't be purchased through Telegram-FOSS
+NOTE: Telegram can't be purchased through FOSSGRAM
 Introducing Telegram Premium (all existing features remain free):
 * Doubled limits on everything in the app
 * Increased download speed

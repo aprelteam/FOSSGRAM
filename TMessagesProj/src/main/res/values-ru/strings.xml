@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AppName">FOSSGRAM</string>
+    <string name="Plugins">Плагины</string>
+    <string name="PluginsInfo">Расширения для FOSSGRAM</string>
+    <string name="PluginsEnable">Включить плагины</string>
+    <string name="PluginsImport">Импортировать плагин</string>
+    <string name="PluginsInstalled">Установленные плагины</string>
+    <string name="PluginsEmpty">Плагины не установлены</string>
+    <string name="PluginsUninstall">Удалить</string>
+    <string name="PluginsImported">Плагин установлен</string>
+    <string name="PluginsImportFailed">Не удалось установить плагин</string>
+    <string name="PluginsSupportedFormats">Поддерживаемые форматы (.meow — псевдоним для всех):</string>
     <string name="AppNameBeta">Telegram Beta</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>

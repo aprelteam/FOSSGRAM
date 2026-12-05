@@ -308,6 +308,13 @@ public class ApplicationLoader extends Application {
             return;
         }
 
+        // FOSSGRAM plugin SDK (by.aprelteam.plugins): no-op in non-plugin builds.
+        try {
+            by.aprelteam.plugins.Plugins.init(applicationContext);
+        } catch (Throwable pluginInitError) {
+            // never let plugins break app startup
+        }
+
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
 
@@ -348,6 +355,11 @@ public class ApplicationLoader extends Application {
         } catch (UnsatisfiedLinkError error) {
             throw new RuntimeException("can't load native libraries " +  Build.CPU_ABI + " lookup folder " + NativeLoader.getAbiFolder());
         }
+
+        try {
+            by.aprelteam.plugins.Plugins.fireAppStart();
+        } catch (Throwable ignore) {
+        }
         new ForegroundDetector(this) {
             @Override
             public void onActivityStarted(Activity activity) {
@@ -381,7 +393,7 @@ public class ApplicationLoader extends Application {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        org.osmdroid.config.Configuration.getInstance().setUserAgentValue("Telegram-FOSS(F-Droid) "+VERSIONNAME);
+        org.osmdroid.config.Configuration.getInstance().setUserAgentValue("FOSSGRAM(F-Droid) "+VERSIONNAME);
         org.osmdroid.config.Configuration.getInstance().setOsmdroidBasePath(new File(getCacheDir(),"osmdroid"));
 
         //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
@@ -413,7 +425,7 @@ public class ApplicationLoader extends Application {
         }
         if (enabled) {
             Log.d("TFOSS", "Trying to start push service every minute");
-            // Telegram-FOSS: unconditionally enable push service
+            // FOSSGRAM: unconditionally enable push service
             AlarmManager am = (AlarmManager) applicationContext.getSystemService(Context.ALARM_SERVICE);
             Intent i = new Intent(applicationContext, AppStartReceiver.class);
             i.setAction("org.telegram.start");

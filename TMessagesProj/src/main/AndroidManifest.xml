@@ -701,6 +701,36 @@
 
         <meta-data android:name="android.max_aspect" android:value="2.5" />
 
+        <!-- FOSSGRAM plugin SDK (by.aprelteam.plugins). .meow is an alias for every plugin format. -->
+        <activity
+            android:name="by.aprelteam.plugins.PluginImportActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.meow" />
+                <data android:pathPattern=".*\\.meow\\.zip" />
+                <data android:pathPattern=".*\\.plugin" />
+                <data android:pathPattern=".*\\.plugin\\.zip" />
+                <data android:pathPattern=".*\\.elyx" />
+                <data android:pathPattern=".*\\.elyx\\.zip" />
+                <data android:pathPattern=".*\\.eaf" />
+                <data android:pathPattern=".*\\.eaf\\.zip" />
+                <data android:pathPattern=".*\\.jar" />
+                <data android:pathPattern=".*\\.zip" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
     </application>
 
 </manifest>
