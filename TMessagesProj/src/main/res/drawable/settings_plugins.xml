@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- puzzle piece, FOSSGRAM plugins -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="nonZero"
+        android:strokeColor="#00000000"
+        android:pathData="M56,28h-6v-6a2,2 0,0 0,-2 -2h-6v-4a4,4 0,0 0,-8 0v4h-6a2,2 0,0 0,-2 2v6h-4a4,4 0,0 0,0 8h4v6a2,2 0,0 0,2 2h6v4a4,4 0,0 0,8 0v-4h6a2,2 0,0 0,2 -2v-6h6a4,4 0,0 0,0 -8zM40,50h-8v-6h8zM40,34h-8v-4h8z"/>
+</vector>

@@ -123,6 +123,7 @@ android {
                 abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
             }
             buildConfigField "boolean", "BUNDLE", "true"
+            buildConfigField "boolean", "PLUGINS_ENABLED", "false"
         }
         afat {
             ndk {
@@ -138,6 +139,26 @@ android {
                 manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
             }
             buildConfigField "boolean", "BUNDLE", "false"
+            buildConfigField "boolean", "PLUGINS_ENABLED", "false"
+        }
+        // FOSSGRAM plugin-enabled build. Separate applicationId => no conflict with the standard APK.
+        afatPlugins {
+            ndk {
+                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            }
+            applicationIdSuffix ".plugins"
+            resValue "string", "AppName", "FOSSGRAM Plugins"
+            sourceSets.debug {
+                manifest.srcFile '../TMessagesProj/config/debug/AndroidManifest_SDK23.xml'
+            }
+            sourceSets.release {
+                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_SDK23.xml'
+            }
+            sourceSets.standalone {
+                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
+            }
+            buildConfigField "boolean", "BUNDLE", "false"
+            buildConfigField "boolean", "PLUGINS_ENABLED", "true"
         }
     }
 

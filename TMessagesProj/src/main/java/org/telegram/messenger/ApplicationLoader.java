@@ -308,6 +308,13 @@ public class ApplicationLoader extends Application {
             return;
         }
 
+        // FOSSGRAM plugin SDK (by.aprelteam.plugins): no-op in non-plugin builds.
+        try {
+            by.aprelteam.plugins.Plugins.init(applicationContext);
+        } catch (Throwable pluginInitError) {
+            // never let plugins break app startup
+        }
+
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
 
@@ -347,6 +354,11 @@ public class ApplicationLoader extends Application {
             ConnectionsManager.native_setJava(false);
         } catch (UnsatisfiedLinkError error) {
             throw new RuntimeException("can't load native libraries " +  Build.CPU_ABI + " lookup folder " + NativeLoader.getAbiFolder());
+        }
+
+        try {
+            by.aprelteam.plugins.Plugins.fireAppStart();
+        } catch (Throwable ignore) {
         }
         new ForegroundDetector(this) {
             @Override

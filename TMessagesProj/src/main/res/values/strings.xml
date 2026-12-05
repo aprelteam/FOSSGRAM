@@ -10869,6 +10869,16 @@
     <string name="SwitchThemeToNight">Night Mode</string>
 
     <string name="SettingsAccount">Account</string>
+    <string name="Plugins">Plugins</string>
+    <string name="PluginsInfo">Extend FOSSGRAM with plugins</string>
+    <string name="PluginsEnable">Enable plugins</string>
+    <string name="PluginsImport">Import plugin</string>
+    <string name="PluginsInstalled">Installed plugins</string>
+    <string name="PluginsEmpty">No plugins installed</string>
+    <string name="PluginsUninstall">Remove</string>
+    <string name="PluginsImported">Plugin installed</string>
+    <string name="PluginsImportFailed">Couldn\'t install plugin</string>
+    <string name="PluginsSupportedFormats">Supported formats (.meow is an alias for all):</string>
     <string name="SettingsAccounts">Accounts</string>
     <string name="SettingsAccountInfo">Number, Username, Bio</string>
     <string name="SettingsChat">Chat Settings</string>

@@ -88,7 +88,8 @@ jobs:
             -PRELEASE_STORE_PASSWORD="$RELEASE_STORE_PASSWORD" \
             -PRELEASE_KEY_PASSWORD="$RELEASE_KEY_PASSWORD" \
             -PRELEASE_KEY_ALIAS="$RELEASE_KEY_ALIAS" \
-            :TMessagesProj_App:assembleAfatRelease
+            :TMessagesProj_App:assembleAfatRelease \
+            :TMessagesProj_App:assembleAfatPluginsRelease
 
       - name: Rename APK
         run: |
@@ -98,6 +99,14 @@ jobs:
           CODE=$(grep -m1 '^APP_VERSION_CODE=' ../../../../../../gradle.properties | cut -d= -f2)
           mv "$APK" "FOSSGRAM v${NAME} (${CODE}).apk"
 
+      - name: Rename plugins APK
+        run: |
+          cd TMessagesProj_App/build/outputs/apk/afatPlugins/release
+          APK=$(ls *.apk | head -n1)
+          NAME=$(grep -m1 '^APP_VERSION_NAME=' ../../../../../../gradle.properties | cut -d= -f2)
+          CODE=$(grep -m1 '^APP_VERSION_CODE=' ../../../../../../gradle.properties | cut -d= -f2)
+          mv "$APK" "FOSSGRAM Plugins v${NAME} (${CODE}).apk"
+
       - name: Upload signed artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -105,11 +114,20 @@ jobs:
           path: TMessagesProj_App/build/outputs/apk/afat/release/*
           if-no-files-found: error
 
+      - name: Upload signed plugins artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fossgram-afat-plugins-release-signed
+          path: TMessagesProj_App/build/outputs/apk/afatPlugins/release/*
+          if-no-files-found: error
+
       - name: Publish signed GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: FOSSGRAM ${{ github.ref_name }}
-          files: TMessagesProj_App/build/outputs/apk/afat/release/*
+          files: |
+            TMessagesProj_App/build/outputs/apk/afat/release/*
+            TMessagesProj_App/build/outputs/apk/afatPlugins/release/*
           generate_release_notes: true
           fail_on_unmatched_files: true
           overwrite_files: true
