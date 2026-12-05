@@ -3,7 +3,7 @@ package com.android.billingclient.api;
 /**
  * FOSS stub of the Google Play Billing API.
  *
- * The Telegram-FOSS build does not ship Google Play Billing; all purchases go
+ * The FOSSGRAM build does not ship Google Play Billing; all purchases go
  * through Telegram's own invoice flow. These classes only exist so that the
  * upstream code (which is kept in sync with Telegram-Android) still compiles.
  * Every call fails gracefully with {@link BillingClient.BillingResponseCode#BILLING_UNAVAILABLE}.

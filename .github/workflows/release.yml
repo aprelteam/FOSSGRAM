@@ -132,10 +132,10 @@ jobs:
           fail_on_unmatched_files: true
           overwrite_files: true
 
-      - name: Remove superseded Telegram FOSS APK
+      - name: Remove superseded FOSSGRAM APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           NAME=$(grep -m1 '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2)
           CODE=$(grep -m1 '^APP_VERSION_CODE=' gradle.properties | cut -d= -f2)
-          gh release delete-asset "${{ github.ref_name }}" "Telegram.FOSS.v${NAME}.${CODE}.apk" --yes || true
+          gh release delete-asset "${{ github.ref_name }}" "FOSSGRAM.v${NAME}.${CODE}.apk" --yes || true

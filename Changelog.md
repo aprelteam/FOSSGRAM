@@ -34,7 +34,7 @@
 ### v10.14.3
 - Changelog provided [here](https://telegram.org/blog/mini-app-bar-paid-media-and-more)
 
-#### v10.13.0 (not released as Telegram-FOSS version)
+#### v10.13.0 (not released as FOSSGRAM version)
 - Changelog provided [here](https://telegram.org/blog/telegram-stars)
 
 ### v10.12.0
@@ -46,13 +46,13 @@
 ### v10.9.1
 - Changelog not provided
 
-#### v10.8.1 (not released as Telegram-FOSS version)
+#### v10.8.1 (not released as FOSSGRAM version)
 - Changelog provided [here](https://telegram.org/blog/february2024)
 
 ### v10.6.1
 - Changelog not provided
 
-#### v10.5.0 (not released as Telegram-FOSS version)
+#### v10.5.0 (not released as FOSSGRAM version)
 - Changelog provided [here](https://telegram.org/blog/calls-and-bots)
 
 ### v10.3.2
@@ -82,11 +82,11 @@
 - Translated Bot Descriptions
 - New Animated Emoji
 - New Interactive Emoji and Reactions
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Creating new accounts in FOSS version not possible anymore, have to create an account in the official build and then login to the FOSS.
   - Most emojis migrated to Google Noto due to abandonement of Twemoji.
 
-#### v9.4.9 (not released as Telegram-FOSS version)
+#### v9.4.9 (not released as FOSSGRAM version)
 - PROFILE PHOTO MAKER: create profile photos from animated emoji and stickers.
 - EMOJI CATEGORIES: filter stickers and emoji by categories like "love" or "party".
 - CHAT TRANSLATION (PREMIUM): translate entire chats in real time.
@@ -124,7 +124,7 @@ Infinite Reactions, Emoji Statuses and More
 - Support for themed app icons on Android 13
 
 ### v8.9.2a
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Fix handling of files
 
 ### v.8.9.2
@@ -181,7 +181,7 @@ Video Stickers, Better Reactions and More
 - Tap the ♡ button in chats to jump to messages with unseen reactions.
 - Quickly return to a specific chat after following links to other chats.
 - View the complete list of changes in-app or on our blog.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Login other clients via QR code
 
 ### v.8.4.4
@@ -197,7 +197,7 @@ Video Stickers, Better Reactions and More
 - Add 'Spoiler' formatting to hide some or all of the contents of a message.
 - Generate custom QR Codes for any public t.me link – works for profiles, groups, bots and channels.
 - View the complete list of changes in-app or on our blog.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Bringing back x86 support, recompiling libvpx from source
   - Cutting out Google MLKit used for translation service
 
@@ -281,7 +281,7 @@ Auto-Delete, Widgets, Expiring Invite Links, and More
 - Enjoy improved TalkBack support.
 - Report fake groups or channels impersonating famous people or organizations.
 - View the complete list of changes in-app or on our blog.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Lifting content restrictions due to Play Store, thanks to terachad
 
 ### v.7.3.1
@@ -317,7 +317,7 @@ Yes, Video Calls (alpha version)
 Telegram turns 7 years old! Thank you for your support over all these years. Because of you, this year Telegram reached 400 million active users and is now one of the top 10 most downloaded apps in the world.
 
 To celebrate our 7th anniversary together, we are launching the first version of the feature you’ve been asking for – ultra secure and fast Video Calls.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Fix for FFmpeg eating CPU (#436), thanks to kdrag0n
 
 ### v6.3.0
@@ -375,7 +375,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Use bots like @QuizBot to create quizzes with multiple questions.
 - See exact progress counters for files as they upload or download.
 - Change the appearance of message bubbles.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Fix for push service (hopefully)
 
 ### v5.13.1
@@ -448,7 +448,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Choose between two-line and three-line chats in the chat list.
 - Enjoy the redesigned app icon and menus throughout the app.
 - Use the quick 'Forward' buttons when selecting messages.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Standard updates of native dependencies
 
 #### v5.5.0 (not released as FOSS version)
@@ -465,7 +465,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Autoplaying videos. Videos in chats start playing automatically, press the volume buttons on your device to turn sound on.
 - New settings for automatic media download. Control data consumption with granular precision or quickly switch between presets (Low/Medium/High).
 - Logout alternatives. The logout menu now shows alternative options to logging out.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Fixed OpenStreetMaps
   - Added option to switch between three tile servers
   - Updated to latest FFmpeg and BoringSSL
@@ -479,7 +479,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Share and set backgrounds via links that work on all platforms.
 - Use backgrounds you set on one device on your other devices.
 - Enjoy a selection of new backgrounds.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Allow installing APKs directly
 
 ### v5.2.1
@@ -490,7 +490,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - New animations when uploading and downloading media.
 
 ### v4.9.1a
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - emoji update (#278)
   - Update SQLite to 3.26
   
@@ -510,7 +510,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Telegram Passport now supports more types of data including translated versions of documents.
 - Improved password hashing algorithm to better protect Telegram Passport data.
 - Export your chats using the latest version of Telegram Desktop.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - BoringSSL master checkout
 
 ### v4.9
@@ -518,7 +518,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Store your identity documents and personal data in the Telegram cloud using End-to-End Encryption.
 - Instantly share your data with services that require real-world ID (finance, ICOs, etc.).
 - For a real-life implementation, see www.ePayments.com/tg – the first electronic payments system to integrate Telegram Passport.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - FFmpeg 4.0.2
   - libwebp 1.0.0
   - now using BoringSSL master
@@ -527,7 +527,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
   - various cleanups and fixes
 
 ### v4.6c
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Don't send photo caption twice #247
   - Zoom set to 4 by default for location sharing
   - Update FFmpeg to 4.0.1
@@ -539,7 +539,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - If you enabled link previews in Secret Chats, you can now disable them in Privacy & Security settings.
 
 ### v4.6b
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Allow to set a proxy before login #230
   - Use MS DF 2 PWN RKN. Getting connected to Telegram behind a country-wide block may require you to stare on your login screen for some seconds.
   - Update FFmpeg to 3.4.2
@@ -566,7 +566,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Swipe left on any message to reply to it.
 
 ### v4.6a
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - version bump to rebuild with NDK r14b
   - fixes unsupported content for url sharing #200
 
@@ -576,17 +576,17 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Embeddable HTML-widget for messages in public channels and groups (available when viewing t.me links to messages in web-browsers).
 - Added support for albums to Secret Chats.
 - Added full support for MTProto 2.0.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - emojiOne replaced with Twemoji
 
 ### v4.2.1b
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - update OpenSSL to 1.0.2n
   - fix videos without sound
   - fix image sharing bug (sorry for that one!)
 
 ### v4.2.1a
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - **SECURITY:** update OpenSSL to 1.0.2m
   - **SECURITY:** update FFmpeg to 3.4
   - **SECURITY:** update SQLite and libWebP to latest versions.
@@ -631,7 +631,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 
 ### v4.1.1
 - Improved voice calls, bug fixes.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Reverted Russian and Czech translations (XML files are always outdated)
   - Payments code restored, cleaned from binaries and might be working(not tested, please report)
 
@@ -652,23 +652,23 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Voice calls are now available in Europe, Africa, North and South Americas.
 
 ### v3.18.0c
-- **Telegram FOSS:**
-  - Telegram-FOSS won't suggest to update from Google Play
+- **FOSSGRAM:**
+  - FOSSGRAM won't suggest to update from Google Play
   - The location pin is now accurate (#155)
 
 ### v3.18.0b
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Add OpenStreetMap attribution (#151)
   - Include Russian and Czech translation xmls
 
 ### v3.18.0a
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Fix location sharing on SDK < 23
 
 ### v3.18.0
 - Telegram Calls are here: secure, crystal-clear, constantly improved by artificial intelligence. We are rolling them out in Europe today, the rest of the world will get calls within a few days.
 - Choose between 5 grades of video compression and preview the quality of your video before you send it.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Update to openssl 1.0.2k
   - Restore SMS receiving functionality: reviewed, harmless
   - Restore Giphy search
@@ -719,7 +719,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - You can use these bots in inline mode in any of your chats to share a game and compete with friends.
 - All games are loaded as ordinary web pages, so this update won't add a single byte to the size of our apps.
 - Added many small improvements to the sticker panel.
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Use emojiOne emoji set as a free replacement for Telegrams emoji.
 
 #### v3.12 (not released as FOSS version)
@@ -744,7 +744,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Unread messages counter on the 'Scroll to bottom' button.
 - View earlier profile pictures in groups.
 - More about this update: https://telegram.org/blog/drafts
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Bots can ask for accessing your location now, we therefore include the corresponding Android permission. This is opt-in behaviour.
 
 #### v3.9.0 (not released as FOSS version)
@@ -769,7 +769,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - Select messages to delete, report as spam, block users, or remove all messages from a user
 
 ### v3.6.1a
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Fix emoji not displaying in chat window
 
 ### v3.6.1
@@ -794,7 +794,7 @@ Polls 2.0: Visible Votes, Multiple Answers, and Quiz Mode
 - New privacy settings
 - Control who can add you to groups and channels with granular precision
 - New photo editor. Added rotate, fade, tint and curves tools
-- **Telegram FOSS:**
+- **FOSSGRAM:**
   - Don't set network alarm if there's no network connection.
   - Upgrade to openssl-1.0.1s.
   - Fix always clearing recent emojis.

@@ -4357,7 +4357,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     str = AndroidUtilities.replaceTags(LocaleController.formatString("SentFragmentCode", R.string.SentFragmentCode, LocaleController.addNbsp(number)));
                 }
             }
-            confirmTextView.setText(str + "\nTelegram-FOSS can't be the app used for first-time sign up due to Telegram API changes — create the account in an official client first, then log in here.");
+            confirmTextView.setText(str + "\nFOSSGRAM can't be the app used for first-time sign up due to Telegram API changes — create the account in an official client first, then log in here.");
 
             if (currentType != AUTH_TYPE_FRAGMENT_SMS) {
                 if (currentType == AUTH_TYPE_MESSAGE) {

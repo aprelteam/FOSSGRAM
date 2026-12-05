@@ -393,7 +393,7 @@ public class ApplicationLoader extends Application {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        org.osmdroid.config.Configuration.getInstance().setUserAgentValue("Telegram-FOSS(F-Droid) "+VERSIONNAME);
+        org.osmdroid.config.Configuration.getInstance().setUserAgentValue("FOSSGRAM(F-Droid) "+VERSIONNAME);
         org.osmdroid.config.Configuration.getInstance().setOsmdroidBasePath(new File(getCacheDir(),"osmdroid"));
 
         //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
@@ -425,7 +425,7 @@ public class ApplicationLoader extends Application {
         }
         if (enabled) {
             Log.d("TFOSS", "Trying to start push service every minute");
-            // Telegram-FOSS: unconditionally enable push service
+            // FOSSGRAM: unconditionally enable push service
             AlarmManager am = (AlarmManager) applicationContext.getSystemService(Context.ALARM_SERVICE);
             Intent i = new Intent(applicationContext, AppStartReceiver.class);
             i.setAction("org.telegram.start");
