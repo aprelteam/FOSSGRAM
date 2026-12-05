@@ -146,7 +146,7 @@ android {
             ndk {
                 abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
             }
-            applicationIdSuffix ".plugins"
+            // No applicationId change: package stays by.aprelteam.fossgram. Difference is PLUGINS_ENABLED only.
             resValue "string", "AppName", "FOSSGRAM Plugins"
             sourceSets.debug {
                 manifest.srcFile '../TMessagesProj/config/debug/AndroidManifest_SDK23.xml'

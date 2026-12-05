@@ -22,7 +22,7 @@ public final class PluginConstants {
     /** FOSSGRAM app package. */
     public static final String APP_PACKAGE = "by.aprelteam.fossgram";
 
-    /** Plugin-enabled variant package suffix. */
+    /** Retained for compatibility; package is NOT changed between builds. */
     public static final String PLUGINS_APP_SUFFIX = ".plugins";
 
     /** SDK API version this client speaks. */

@@ -57,16 +57,8 @@ public final class Plugins {
      * {@code PLUGINS_ENABLED} if a kept field happens to exist.</p>
      */
     public static boolean isCompiledIn() {
-        // Primary: plugin flavor applicationId suffix.
-        Context c = appContext;
-        try {
-            if (c != null && c.getPackageName() != null
-                    && c.getPackageName().endsWith(PluginConstants.PLUGINS_APP_SUFFIX)) {
-                return true;
-            }
-        } catch (Throwable ignored) {
-        }
-        // Fallback: reflective BuildConfig flag (may be stripped by R8).
+        // No package-name check: both builds share applicationId; difference is PLUGINS_ENABLED only.
+        // BuildConfig field is kept via proguard; read reflectively (library can't see app BuildConfig).
         try {
             Class<?> bc = Class.forName(PluginConstants.APP_BUILD_CONFIG_CLASS);
             return bc.getField(PluginConstants.BUILD_CONFIG_FLAG).getBoolean(null);
