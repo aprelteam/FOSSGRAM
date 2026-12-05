@@ -4,8 +4,6 @@ apply plugin: 'com.android.library'
 apply plugin: 'org.telegram.build-plugin'
 apply plugin: 'idea'
 
-apply from: new java.io.File(com.chaquo.python.gradle.getPluginApplyPath())
-
 idea {
     module {
         excludeDirs += [
