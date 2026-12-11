@@ -1,0 +1,248 @@
+def fossgramPluginsBuild = project.hasProperty('fossgramPluginsBuild') &&
+        !project.property('fossgramPluginsBuild').toString().equalsIgnoreCase('false')
+
+apply plugin: 'com.android.application'
+// ChaquoPy 17 rejects every variant below minSdk 24 at configuration time, so
+// it is only applied to the plugin-enabled invocation. The standard invocation
+// keeps API 23 and never sees the ChaquoPy Gradle plugin.
+if (fossgramPluginsBuild) {
+    apply plugin: 'com.chaquo.python'
+}
+apply plugin: 'org.telegram.build-app-plugin'
+
+def requiredPythonVersion = "3.11"
+def configuredBuildPython = System.getenv("BUILD_PYTHON")
+def buildPythonCommand = configuredBuildPython
+        ? [configuredBuildPython]
+        : (System.getProperty("os.name").toLowerCase().contains("windows")
+            ? ["py", "-${requiredPythonVersion}"]
+            : ["python${requiredPythonVersion}"])
+
+repositories {
+    maven { url = uri("$rootDir/Tools/maven") }
+    maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+    mavenCentral()
+    google()
+}
+
+configurations {
+    compile.exclude module: 'support-v4'
+}
+
+configurations.all {
+    exclude group: 'com.google.firebase', module: 'firebase-core'
+    exclude group: 'androidx.recyclerview', module: 'recyclerview'
+    // Chaquopy runtime brings org.jetbrains:annotations-java5 while another dependency
+    // provides org.jetbrains:annotations — after jetification both contain the same
+    // org.intellij.lang.annotations.* classes, which fails the APK build with a
+    // duplicate-class error. Keep a single copy.
+    exclude group: 'org.jetbrains', module: 'annotations-java5'
+}
+
+dependencies {
+    implementation project(':TMessagesProj')
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    
+}
+
+android {
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig.applicationId = APP_PACKAGE
+
+
+    lint {
+        disable += ['MissingTranslation', 'ExtraTranslation', 'BlockedPrivateApi']
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+
+        coreLibraryDesugaringEnabled true
+    }
+
+    androidResources {
+        noCompress += "pack"
+        localeFilters += ["zz"]
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file("../TMessagesProj/config/release.keystore")
+            storePassword RELEASE_STORE_PASSWORD
+            keyAlias RELEASE_KEY_ALIAS
+            keyPassword RELEASE_KEY_PASSWORD
+        }
+
+        release {
+            storeFile file("../TMessagesProj/config/release.keystore")
+            storePassword RELEASE_STORE_PASSWORD
+            keyAlias RELEASE_KEY_ALIAS
+            keyPassword RELEASE_KEY_PASSWORD
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            // exteraHook hook libraries are consumed through prefab for the plugin build; the
+            // AAR also exposes them as plain jni libs, so resolve to a single copy.
+            pickFirsts += ['**/libc++_shared.so', '**/libshadowhook.so']
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            jniDebuggable true
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".beta"
+            minifyEnabled false
+            shrinkResources false
+            multiDexEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
+            ndk.debugSymbolLevel = 'FULL'
+        }
+
+        standalone {
+            debuggable false
+            jniDebuggable false
+            signingConfig signingConfigs.release
+            applicationIdSuffix ".web"
+            minifyEnabled true
+            shrinkResources true
+            multiDexEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
+            ndk.debugSymbolLevel = 'FULL'
+        }
+
+        release {
+            debuggable false
+            jniDebuggable false
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            multiDexEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
+            ndk.debugSymbolLevel = 'FULL'
+        }
+    }
+
+    sourceSets.debug {
+        manifest.srcFile '../TMessagesProj/config/debug/AndroidManifest.xml'
+    }
+
+    sourceSets.standalone {
+        manifest.srcFile '../TMessagesProj/config/release/AndroidManifest.xml'
+    }
+
+    sourceSets.release {
+        manifest.srcFile '../TMessagesProj/config/release/AndroidManifest.xml'
+    }
+
+    flavorDimensions = ["minApi"]
+
+    productFlavors {
+        bundleAfat {
+            ndk {
+                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            }
+            buildConfigField "boolean", "BUNDLE", "true"
+            buildConfigField "boolean", "PLUGINS_ENABLED", "false"
+        }
+        afat {
+            ndk {
+                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            }
+            sourceSets.debug {
+                manifest.srcFile '../TMessagesProj/config/debug/AndroidManifest_SDK23.xml'
+            }
+            sourceSets.release {
+                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_SDK23.xml'
+            }
+            sourceSets.standalone {
+                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
+            }
+            buildConfigField "boolean", "BUNDLE", "false"
+            buildConfigField "boolean", "PLUGINS_ENABLED", "false"
+        }
+        // FOSSGRAM plugin-enabled build. Same applicationId as the standard APK:
+        // the two artifacts are alternatives, not side-by-side installs.
+        afatPlugins {
+            ndk {
+                abiFilters "armeabi-v7a", "arm64-v8a"
+            }
+            if (fossgramPluginsBuild) {
+                python {
+                    version = requiredPythonVersion
+                    buildPython = buildPythonCommand
+                    pip {
+                        install("beautifulsoup4")
+                        install("debugpy")
+                        install("lxml")
+                        install("packaging")
+                        install("pillow")
+                        install("requests")
+                        install("PyYAML")
+                    }
+                }
+            }
+            // No applicationId and no app-name change. Difference is PLUGINS_ENABLED only.
+            sourceSets.debug {
+                manifest.srcFile '../TMessagesProj/config/debug/AndroidManifest_SDK23.xml'
+            }
+            sourceSets.release {
+                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_SDK23.xml'
+            }
+            sourceSets.standalone {
+                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
+            }
+            buildConfigField "boolean", "BUNDLE", "false"
+            buildConfigField "boolean", "PLUGINS_ENABLED", "true"
+        }
+    }
+
+    defaultConfig.versionCode = Integer.parseInt(APP_VERSION_CODE)
+
+    defaultConfig {
+        // ChaquoPy 17 requires API 24 or newer; the plugin-enabled build uses it as its
+        // floor. The standard build (API 24+) still ships without the Python runtime.
+        minSdk 24
+        targetSdk 36
+        versionName APP_VERSION_NAME
+        ndkVersion "29.0.14206865"
+
+        multiDexEnabled true
+
+        vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
+
+        externalNativeBuild {
+            cmake {
+                version '3.22.1'
+                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23' // , '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                targets 'tmessages.49', 'twidget'
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+        resValues = true
+    }
+    namespace 'org.telegram.messenger.regular'
+
+    lint {
+        checkReleaseBuilds = false
+    }
+}
+
+// Version code digit by flavor and the variant filter are in TelegramBuildAppPlugin.
+telegramApp {
+    apkName = "app.apk"
+}
+
+// Builds the bundled Python plugin SDK (assets/plugins_pysdk) for afatPlugins.
+apply from: "$projectDir/gradle/fossgram-python.gradle"
+
