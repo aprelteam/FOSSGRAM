@@ -1,0 +1,141 @@
+﻿name: Release Plugins APK
+
+on:
+  push:
+    tags:
+      - 'v*-plugins'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag (defaults to v<version>-plugins)'
+        type: string
+        required: false
+      target_commitish:
+        description: 'Commit/branch for a newly created tag'
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (with submodules)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          ref: ${{ inputs.target_commitish || github.sha }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Python 3.11 (ChaquoPy / plugins SDK)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Android SDK
+        run: |
+          set -e
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n1 || true)"
+          if [ -z "$SDKMANAGER" ]; then SDKMANAGER="$(find /usr/local/lib/android /opt /usr/lib -name sdkmanager -type f 2>/dev/null | head -n1 || true)"; fi
+          if [ -z "$SDKMANAGER" ]; then echo "::error::sdkmanager not found"; ls -la "$SDK_ROOT" 2>/dev/null || true; exit 1; fi
+          echo "sdkmanager=$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.22.1"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore release keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "::error::Repository secret RELEASE_KEYSTORE_BASE64 is required"
+            exit 1
+          fi
+          mkdir -p TMessagesProj/config
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > TMessagesProj/config/release.keystore
+
+      - name: Write API keys
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          set -e
+          if [ -z "$TELEGRAM_API_ID" ] || [ -z "$TELEGRAM_API_HASH" ]; then
+            echo "::error::Repository secrets TELEGRAM_API_ID and TELEGRAM_API_HASH are required"
+            exit 1
+          fi
+          if [ "$TELEGRAM_API_ID" = "4" ]; then
+            echo "::error::TELEGRAM_API_ID must be your own api_id, not Telegram's sample id 4"
+            exit 1
+          fi
+          case "$TELEGRAM_API_ID" in
+            *[!0-9]*) echo "::error::TELEGRAM_API_ID must contain digits only"; exit 1 ;;
+          esac
+          if ! printf '%s' "$TELEGRAM_API_HASH" | grep -Eq '^[0-9a-fA-F]{32}$'; then
+            echo "::error::TELEGRAM_API_HASH must be 32 hexadecimal characters"
+            exit 1
+          fi
+          printf 'APP_ID = %s\nAPP_HASH = %s\n' "$TELEGRAM_API_ID" "$TELEGRAM_API_HASH" > TMessagesProj/API_KEYS
+
+      - name: Build signed afatPluginsRelease
+        env:
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          BUILD_PYTHON: python3.11
+        run: |
+          chmod +x gradlew
+          if [ -z "$RELEASE_STORE_PASSWORD" ] || [ -z "$RELEASE_KEY_PASSWORD" ] || [ -z "$RELEASE_KEY_ALIAS" ]; then
+            echo "::error::Secrets RELEASE_STORE_PASSWORD, RELEASE_KEY_PASSWORD and RELEASE_KEY_ALIAS are required"
+            exit 1
+          fi
+          ./gradlew --no-daemon \
+            -PfossgramPluginsBuild \
+            -PRELEASE_STORE_PASSWORD="$RELEASE_STORE_PASSWORD" \
+            -PRELEASE_KEY_PASSWORD="$RELEASE_KEY_PASSWORD" \
+            -PRELEASE_KEY_ALIAS="$RELEASE_KEY_ALIAS" \
+            :TMessagesProj_App:assembleAfatPluginsRelease
+
+      - name: Rename plugins APK
+        run: |
+          cd TMessagesProj_App/build/outputs/apk/afatPlugins/release
+          APK=$(ls *.apk | head -n1)
+          NAME=$(grep -m1 '^APP_VERSION_NAME=' ../../../../../../gradle.properties | cut -d= -f2)
+          CODE=$(grep -m1 '^APP_VERSION_CODE=' ../../../../../../gradle.properties | cut -d= -f2)
+          mv "$APK" "FOSSGRAM v${NAME} (${CODE}) - Plugins Test.apk"
+
+      - name: Publish plugins GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME=$(grep -m1 '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2)
+          CODE=$(grep -m1 '^APP_VERSION_CODE=' gradle.properties | cut -d= -f2)
+          TAG="${{ inputs.tag_name || github.ref_name }}"
+          if [ "$TAG" = "plugins" ] || [ -z "$TAG" ]; then TAG="v${NAME}-plugins"; fi
+          FILE="TMessagesProj_App/build/outputs/apk/afatPlugins/release/FOSSGRAM v${NAME} (${CODE}) - Plugins Test.apk"
+          BASENAME="FOSSGRAM v${NAME} (${CODE}) - Plugins Test.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$BASENAME"; then
+              gh release upload "$TAG" "$FILE" --clobber
+            fi
+          else
+            gh release create "$TAG" "$FILE" --title "FOSSGRAM v${NAME} (${CODE}) - Plugins Test" --notes "FOSSGRAM plugins test release."
+          fi
+
+      - name: Upload plugins artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fossgram-afat-plugins-release-signed
+          path: TMessagesProj_App/build/outputs/apk/afatPlugins/release/*
+          if-no-files-found: error
