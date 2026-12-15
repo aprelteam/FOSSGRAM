@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="FossPushModeTitle">Рэжым апавяшчэнняў</string>
+    <string name="FossPushModeRealtime">У рэальным часе</string>
+    <string name="FossPushModeBattery">Эканомія батарэі</string>
+    <string name="FossPushModeOff">Выключана</string>
+</resources>

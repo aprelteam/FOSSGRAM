@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="FossPushModeTitle">通知模式</string>
+    <string name="FossPushModeRealtime">实时</string>
+    <string name="FossPushModeBattery">省电</string>
+    <string name="FossPushModeOff">关闭</string>
+</resources>

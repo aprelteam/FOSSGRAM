@@ -1,0 +1,5 @@
+Updated to Telegram 13.2.2.
+Ported all FOSS patches to the new upstream code.
+No Google Play Services, Firebase, ML Kit, Google Pay or Chromecast.
+Maps: OpenStreetMap. Barcode scanning: ZXing. Purchases: Telegram invoices.
+Emoji: Noto/Twemoji artwork rebuilt for the new emoji set.
