@@ -200,7 +200,8 @@ target_include_directories(tgcalls PUBLIC
         voip/third_party/jni_zero
         voip/webrtc_jni_generated
         voip/webrtc_generated
-        ${CMAKE_BINARY_DIR}/webrtc_shims)
+        ${CMAKE_BINARY_DIR}/webrtc_shims
+        voip/svtav1_stub)
 
 if (${ANDROID_ABI} STREQUAL "armeabi-v7a")
     target_sources(tgcalls PRIVATE
