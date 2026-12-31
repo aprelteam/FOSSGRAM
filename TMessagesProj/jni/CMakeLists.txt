@@ -202,6 +202,7 @@ add_library(${NATIVE_LIB} SHARED
         SqliteWrapper.cpp
         utilities.cpp
         gifvideo.cpp
+        videoframe/frame_writer.cpp
         lottie.cpp
         TgNetWrapper.cpp
         ffmpeg_jni.cc
@@ -209,7 +210,6 @@ add_library(${NATIVE_LIB} SHARED
         genann.c
         secureid_ocr.cpp
         tde2e/bridge.cpp
-        tests.cpp
 )
 
 # HTML widgets are libtwidget.so, apart from the client library: the isolated engine process loads only it

@@ -17,6 +17,7 @@
 #include <deque>
 #include <openssl/rand.h>
 #include <openssl/sha.h>
+#include "Sha.h"
 #include "ConnectionsManager.h"
 #include "EngineHost.h"
 #include "Datacenter.h"
@@ -57,7 +58,7 @@ static void engineDropPendingKey(EngineState *engine, uint64_t handle) {
 
 static int64_t engineKeyId(const uint8_t *key) {
     uint8_t hash[SHA_DIGEST_LENGTH];
-    SHA1(key, 256, hash);
+    tgnetSha1(key, 256, hash);
     int64_t id;
     memcpy(&id, hash + 12, sizeof(id));
     return id;
@@ -276,7 +277,7 @@ void ConnectionsManager::engineFillEnvironment(MTEnvironment &environment, std::
                        currentRegId + "|" + proxyAddress + ":" + std::to_string(proxyPort) + "|" + std::to_string(currentDeviceTimezone) + "|" +
                        std::to_string(currentPerformanceClass) + "|" + (cdn ? "cdn" : "");
     uint8_t digest[SHA256_DIGEST_LENGTH];
-    SHA256((const uint8_t *) hash.data(), hash.size(), digest);
+    tgnetSha256((const uint8_t *) hash.data(), hash.size(), digest);
     char hex[17];
     for (int a = 0; a < 8; a++) {
         snprintf(hex + a * 2, 3, "%02x", digest[a]);
@@ -1393,7 +1394,7 @@ void ConnectionsManager::onEngineEvent(uint64_t handle, EngineEvent &event) {
                 break;
             }
             uint8_t hash[SHA_DIGEST_LENGTH];
-            SHA1(event.payloadData(), 256, hash);
+            tgnetSha1(event.payloadData(), 256, hash);
             datacenter->authKeyPerm = new ByteArray((uint8_t *) event.payloadData(), 256);
             datacenter->authKeyPermId = *((int64_t *) (hash + 12));
             engine->permanentKeysMadeAt[datacenterId] = getCurrentTimeMonotonicMillis();
