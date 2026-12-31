@@ -109,10 +109,6 @@ set_target_properties(tde2e PROPERTIES IMPORTED_LOCATION ${CMAKE_HOME_DIRECTORY}
 add_library(tdutils STATIC IMPORTED)
 set_target_properties(tdutils PROPERTIES IMPORTED_LOCATION ${CMAKE_HOME_DIRECTORY}/prebuild/lib/${ANDROID_ABI}/libtdutils.a)
 
-add_subdirectory(
-        prisma
-        ${CMAKE_CURRENT_BINARY_DIR}/prisma
-        EXCLUDE_FROM_ALL)
 
 #tgnet
 add_library(tgnet STATIC
@@ -243,17 +239,17 @@ target_sources(${NATIVE_LIB} PRIVATE tinylid_jni.c)
 # [DICTATION] tinyasr: speech recognition for en / ru / uk (Rust, C API) — JNI bridge; the library is in the prebuilt tgrust
 target_sources(${NATIVE_LIB} PRIVATE tinyasr_jni.c)
 
+# libprisma: code highlighting (Rust, C API) — JNI bridge; the library is in the prebuilt tgrust.
 # Compile JNI directly into the shared library so archive extraction cannot drop its exports.
 set(PRISMA_BRIDGE_SOURCES
         "${CMAKE_CURRENT_SOURCE_DIR}/prisma/bridge/PrismaEngine.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/prisma/bridge/PrismaJni.cpp")
 target_sources(${NATIVE_LIB} PRIVATE ${PRISMA_BRIDGE_SOURCES})
 target_include_directories(${NATIVE_LIB} PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/prisma/bridge")
+        "${CMAKE_CURRENT_SOURCE_DIR}/prisma/bridge"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libprisma/rust/include")
 set_property(SOURCE ${PRISMA_BRIDGE_SOURCES} APPEND PROPERTY
         COMPILE_OPTIONS -fexceptions -frtti)
-set_property(SOURCE ${PRISMA_BRIDGE_SOURCES} APPEND PROPERTY
-        COMPILE_DEFINITIONS BOOST_REGEX_STANDALONE)
 
 target_compile_options(${NATIVE_LIB} PUBLIC
         -ffast-math -Oz -funroll-loops -ffast-math -fno-strict-aliasing -fno-math-errno)
@@ -307,7 +303,6 @@ target_link_libraries(${NATIVE_LIB}
         tgcalls
         tgcalls_tp
         tgnet
-        prisma
         tgrust
         wallet_engine_jni
         wallet_engine_cpp
