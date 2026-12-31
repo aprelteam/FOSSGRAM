@@ -2028,13 +2028,13 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
     override fun executeUpdateHook(
         updateName: String,
         account: Int,
-        update: TLRPC.Update?,
+        update: TLGen_Update?,
         pluginId: String
-    ): PluginsController.HookResult<TLRPC.Update> {
+    ): PluginsController.HookResult<TLGen_Update> {
         return executeHook(
             pluginId,
             update,
-            TLRPC.Update::class.java,
+            TLGen_Update::class.java,
             PluginsConstants.UPDATE,
             { instance, value ->
                 instance.callAttr(
@@ -2056,13 +2056,13 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
     override fun executeUpdatesHook(
         containerName: String,
         account: Int,
-        updates: TLRPC.Updates?,
+        updates: TLGen_Updates?,
         pluginId: String
-    ): PluginsController.HookResult<TLRPC.Updates> {
+    ): PluginsController.HookResult<TLGen_Updates> {
         return executeHook(
             pluginId,
             updates,
-            TLRPC.Updates::class.java,
+            TLGen_Updates::class.java,
             PluginsConstants.UPDATES,
             { instance, value ->
                 instance.callAttr(
@@ -2707,7 +2707,7 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
             }
 
             @JvmStatic
-            fun parsePythonSdkUpdateResponse(res: TLRPC.messages_Messages): PythonSdkUpdateInfo? {
+            fun parsePythonSdkUpdateResponse(res: TLRPC.TL_messages_channelMessages): PythonSdkUpdateInfo? {
                 val update = PythonSdkUpdateInfo()
                 for (msg in res.messages) {
                     if (msg !is TLRPC.TL_message || TextUtils.isEmpty(msg.message) || msg.media !is TLRPC.TL_messageMediaDocument) {

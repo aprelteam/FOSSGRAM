@@ -23,7 +23,7 @@ object TelegramUpdateSource {
     fun search(
         account: Int,
         query: String,
-        callback: (TLRPC.messages_Messages?, TLRPC.TL_error?) -> Unit,
+        callback: (TLRPC.TL_messages_channelMessages?, TLRPC.TL_error?) -> Unit,
     ) {
         // Remote SDK updates are not published for FOSSGRAM yet.
         AndroidUtilities.runOnUIThread { callback(null, null) }

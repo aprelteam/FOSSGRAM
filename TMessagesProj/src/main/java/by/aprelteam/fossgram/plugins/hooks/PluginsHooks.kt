@@ -28,13 +28,13 @@ interface PluginsHooks {
         error: TLRPC.TL_error?,
     ): PostRequestResult
 
-    fun executeUpdateHook(updateName: String, account: Int, update: TLRPC.Update): TLRPC.Update?
+    fun executeUpdateHook(updateName: String, account: Int, update: TLGen_Update): TLGen_Update?
 
     fun executeUpdatesHook(
         containerName: String,
         account: Int,
-        updates: TLRPC.Updates
-    ): TLRPC.Updates?
+        updates: TLGen_Updates
+    ): TLGen_Updates?
 
     fun executeSendMessageHook(
         account: Int,

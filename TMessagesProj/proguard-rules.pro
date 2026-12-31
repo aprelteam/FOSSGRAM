@@ -48,16 +48,6 @@
 -keep class org.telegram.messenger.voip.* { *; }
 -keep class org.telegram.SQLite.** { *; }
 -keep class org.telegram.tgnet.ConnectionsManager { *; }
-
-# ExteraGram plugin system - keep all plugin classes from being removed/minified
--keep class by.aprelteam.fossgram.plugins.** { *; }
--keepclassmembers class by.aprelteam.fossgram.plugins.** { *; }
--keepclasseswithmembers class by.aprelteam.fossgram.plugins.** { *; }
--keepclassmembers class by.aprelteam.fossgram.plugins.PluginImportActivity { *; }
--keepclassmembers class by.aprelteam.fossgram.plugins.PluginsActivity { *; }
--keepclassmembers class by.aprelteam.fossgram.plugins.PluginSettingsActivity { *; }
--keepclassmembers class by.aprelteam.fossgram.plugins.PluginsInfoActivity { *; }
--keep enum by.aprelteam.fossgram.plugins.PluginType { *; }
 -keep class org.telegram.tgnet.NativeByteBuffer { *; }
 -keep class org.telegram.tgnet.RequestTimeDelegate { *; }
 -keep class org.telegram.tgnet.RequestDelegate { *; }
@@ -98,6 +88,8 @@
 -keep class io.nano.tex.** {*;}
 
 -keep class org.telegram.tgnet.** { *; }
+# Generated classes of all TL methods: the MTProto log writes the fields by their names, the method itself by getName()
+-keepclassmembers,allowshrinking class org.telegram.tlgen.** { !static <fields>; }
 
 # JLatexMath: macro/atom classes are loaded reflectively by Class.forName
 -keep class org.scilab.forge.jlatexmath.** { *; }
@@ -105,31 +97,5 @@
 -dontwarn org.scilab.forge.jlatexmath.**
 
 # Use -keep to explicitly keep any other classes shrinking would remove
--dontoptimize
--dontobfuscate
-
-# https://github.com/osmdroid/osmdroid/issues/633
--dontwarn org.osmdroid.tileprovider.modules.NetworkAvailabliltyCheck
-# Osmdroid
--dontwarn org.osmdroid.**
-
-# FOSSGRAM plugin support: keep generated BuildConfig fields read reflectively
--keep public class org.telegram.messenger.regular.BuildConfig { *; }
--keepclassmembers class org.telegram.messenger.regular.BuildConfig { *; }
--keep public class by.aprelteam.fossgram.plugins.Plugin { *; }
--keep public class * implements by.aprelteam.fossgram.plugins.Plugin { *; }
-
-# Python plugin SDK (Chaquopy) imports these at runtime by name; R8 cannot see Python refs.
--keep class com.android.dx.** { *; }
--keep class com.android.dex.** { *; }
--keep class com.linkedin.dexmaker.** { *; }
--dontwarn com.android.dx.**
--dontwarn com.android.dex.**
--dontwarn com.linkedin.dexmaker.**
--keep class com.chaquo.python.** { *; }
--dontwarn com.chaquo.python.**
-
-# Python plugins access Telegram fields/constants by name via Chaquopy reflection.
--keep class org.telegram.messenger.FileLoader { *; }
--keep class org.telegram.messenger.FileLoader$* { *; }
-
+#-dontoptimize
+#-dontobfuscate

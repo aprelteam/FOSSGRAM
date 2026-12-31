@@ -430,16 +430,16 @@ class JavaScriptPluginsEngine : PluginsController.PluginsEngine {
     override fun executeUpdateHook(
         updateName: String,
         account: Int,
-        update: TLRPC.Update?,
+        update: TLGen_Update?,
         pluginId: String,
-    ): PluginsController.HookResult<TLRPC.Update> = neutral()
+    ): PluginsController.HookResult<TLGen_Update> = neutral()
 
     override fun executeUpdatesHook(
         containerName: String,
         account: Int,
-        updates: TLRPC.Updates?,
+        updates: TLGen_Updates?,
         pluginId: String,
-    ): PluginsController.HookResult<TLRPC.Updates> = neutral()
+    ): PluginsController.HookResult<TLGen_Updates> = neutral()
 
     override fun executeSendMessageHook(
         account: Int,

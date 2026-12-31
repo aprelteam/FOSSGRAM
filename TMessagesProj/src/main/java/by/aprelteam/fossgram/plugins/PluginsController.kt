@@ -1221,8 +1221,8 @@ class PluginsController private constructor() : PluginsHooks {
     override fun executeUpdateHook(
         updateName: String,
         account: Int,
-        update: TLRPC.Update
-    ): TLRPC.Update? {
+        update: TLGen_Update
+    ): TLGen_Update? {
         return executeGenericHook(updateName, update) { engine, obj, pluginId ->
             engine.executeUpdateHook(updateName, account, obj, pluginId)
         }
@@ -1231,8 +1231,8 @@ class PluginsController private constructor() : PluginsHooks {
     override fun executeUpdatesHook(
         containerName: String,
         account: Int,
-        updates: TLRPC.Updates
-    ): TLRPC.Updates? {
+        updates: TLGen_Updates
+    ): TLGen_Updates? {
         return executeGenericHook(containerName, updates) { engine, obj, pluginId ->
             engine.executeUpdatesHook(containerName, account, obj, pluginId)
         }
@@ -1308,16 +1308,16 @@ class PluginsController private constructor() : PluginsHooks {
         fun executeUpdateHook(
             updateName: String,
             account: Int,
-            update: TLRPC.Update?,
+            update: TLGen_Update?,
             pluginId: String
-        ): HookResult<TLRPC.Update>
+        ): HookResult<TLGen_Update>
 
         fun executeUpdatesHook(
             containerName: String,
             account: Int,
-            updates: TLRPC.Updates?,
+            updates: TLGen_Updates?,
             pluginId: String
-        ): HookResult<TLRPC.Updates>
+        ): HookResult<TLGen_Updates>
 
         fun executeSendMessageHook(
             account: Int,

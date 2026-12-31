@@ -24,7 +24,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
@@ -80,12 +79,13 @@
     <uses-permission android:name="com.oppo.launcher.permission.WRITE_SETTINGS"/>
     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_READ"/>
     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_WRITE"/>
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="com.android.vending.BILLING"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace" />
 
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-sdk tools:overrideLibrary="com.google.mlkit.vision.segmentation.subject"/>
 
     <queries>
+        <package android:name="com.google.android.apps.maps"/>
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="ton"/>
@@ -110,13 +110,6 @@
         android:usesCleartextTraffic="true"
         android:enableOnBackInvokedCallback="true"
     >
-
-        <!-- exteraHook: the native runtime is embedded into libtmessages.49 in
-             plugin-enabled builds, so the standalone libexterahook.so loader
-             provider must not be registered. -->
-        <provider
-            android:name="com.exteragram.hook.runtime.HookInitProvider"
-            tools:node="remove" />
 
         <!-- media3-session (1.11+) adds it so that Bluetooth on API 36/37 lists a
              MediaLibraryService app as a media player. Telegram has no MediaLibraryService. -->
@@ -307,72 +300,11 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="*/*"/>
             </intent-filter>
-            <!-- FOSSGRAM plugin sources. The MIME type is deliberately not constrained:
-                 plugin packages have no registered type, and renamed `.meow` / `.aptm`
-                 aliases are dispatched by their original content/format. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="file" />
-                <data android:scheme="content" />
-                <data android:host="*" />
-                <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\\.plugin" />
-                <data android:pathPattern=".*\\.plugin\\.zip" />
-                <data android:pathPattern=".*\\.elyx" />
-                <data android:pathPattern=".*\\.elyx\\.zip" />
-                <data android:pathPattern=".*\\.eaf" />
-                <data android:pathPattern=".*\\.eaf\\.zip" />
-                <data android:pathPattern=".*\\.js" />
-                <data android:pathPattern=".*\\.mjs" />
-                <data android:pathPattern=".*\\.cjs" />
-                <data android:pathPattern=".*\\.js\\.zip" />
-                <data android:pathPattern=".*\\.py" />
-                <data android:pathPattern=".*\\.py\\.zip" />
-                <data android:pathPattern=".*\\.jar" />
-                <data android:pathPattern=".*\\.zip" />
-                <data android:pathPattern=".*\\.dex" />
-                <data android:pathPattern=".*\\.xposed" />
-                <data android:pathPattern=".*\\.xposed\\.jar" />
-                <data android:pathPattern=".*\\.xposed\\.dex" />
-                <data android:pathPattern=".*\\.inu\\.js" />
-                <data android:pathPattern=".*\\.meow" />
-                <data android:pathPattern=".*\\.meow\\.zip" />
-                <data android:pathPattern=".*\\.meow\\.aptm" />
-                <data android:pathPattern=".*\\.aptm" />
-                <data android:pathPattern=".*\\.aptm\\.zip" />
-                <data android:pathPattern=".*\\.aptm\\.meow" />
-                <data android:pathPattern=".*\\.plugins\\.zip" />
-            </intent-filter>
-            <!-- Fallback for file managers that provide content:// URIs with opaque
-                 paths (no filename extension in the URI path). We match common
-                 plugin MIME types so FOSSGRAM appears in the "Open with" chooser. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:host="*" />
-                <data android:mimeType="application/octet-stream" />
-                <data android:mimeType="application/zip" />
-                <data android:mimeType="application/x-zip-compressed" />
-                <data android:mimeType="application/java-archive" />
-                <data android:mimeType="text/plain" />
-                <data android:mimeType="text/javascript" />
-                <data android:mimeType="application/javascript" />
-                <data android:mimeType="application/x-javascript" />
-                <data android:mimeType="application/json" />
-                <data android:mimeType="application/x-python-code" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="*/*" />
-            </intent-filter>
             <meta-data android:name="android.service.chooser.chooser_target_service" android:value="androidx.sharetarget.ChooserTargetServiceCompat" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+            <meta-data
+                android:name="com.google.mlkit.vision.DEPENDENCIES"
+                android:value="subject_segment" />
         </activity>
         <activity-alias
             android:name="org.telegram.ui.CallsActivity"
@@ -431,7 +363,6 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
-
         <activity
             android:name="org.telegram.ui.ChatsWidgetConfigActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
@@ -516,6 +447,15 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".SmsReceiver"
+            android:exported="true"
+            android:permission="com.google.android.gms.auth.api.phone.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED"/>
+            </intent-filter>
+        </receiver>
+
         <receiver android:name=".CallReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.PHONE_STATE"/>
@@ -565,10 +505,6 @@
                 android:resource="@xml/contacts" />
         </service>
 
-        <receiver
-            android:name="by.aprelteam.fossgram.pushes.FossPeriodicPushReceiver"
-            android:enabled="true"
-            android:exported="false" />
         <service
             android:name=".KeepAliveJob"
             android:exported="false"
@@ -584,13 +520,9 @@
         <service
             android:name=".NotificationsService"
             android:enabled="true"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps a persistent connection to Telegram servers for message notifications without Google Play Services" />
-        </service>
-
+            android:exported="true"
+            android:foregroundServiceType="dataSync"
+        />
         <service
             android:name=".NotificationRepeat"
             android:exported="false"
@@ -684,6 +616,15 @@
 
         <receiver android:name=".WearReplyReceiver" android:enabled="true"/>
 
+        <service
+            android:name=".WearAuthListenerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/tg-wear-auth/" />
+            </intent-filter>
+        </service>
+
         <receiver android:name=".StopLiveLocationReceiver" android:enabled="true"/>
 
         <receiver android:name=".PopupReplyReceiver" android:enabled="true"/>
@@ -775,8 +716,34 @@
         <meta-data android:name="com.sec.android.multiwindow.MINIMUM_SIZE_W" android:value="632dp" />
         <meta-data android:name="com.sec.android.multiwindow.MINIMUM_SIZE_H" android:value="598dp" />
 
+        <meta-data android:name="com.google.android.gms.wallet.api.enabled" android:value="true" />
+
+        <!--
+        <meta-data android:name="com.google.android.gms.car.notification.SmallIcon" android:resource="@drawable/ic_player" />
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
+
+        <service
+            android:name="org.telegram.messenger.car.TelegramCarAppService"
+            android:exported="true"
+            android:foregroundServiceType="connectedDevice">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.MESSAGING" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="5" />
+        -->
+
+        <meta-data android:name="com.google.android.gms.vision.DEPENDENCIES" android:value="face,barcode" />
 
         <meta-data android:name="android.max_aspect" android:value="2.5" />
+        <meta-data
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
 
     </application>
+
 </manifest>
