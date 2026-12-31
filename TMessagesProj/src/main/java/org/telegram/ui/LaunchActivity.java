@@ -1555,6 +1555,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         if (by.aprelteam.fossgram.plugins.utils.IntentsController.handleIntent(intent)) {
             return true;
         }
+        if (by.aprelteam.fossgram.plugins.ui.PluginIntentHandler.handleIntent(this, intent)) {
+            return true;
+        }
         if (GiftInfoBottomSheet.handleIntent(intent, progress)) {
             return true;
         }

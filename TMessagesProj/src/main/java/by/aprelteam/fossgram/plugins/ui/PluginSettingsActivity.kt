@@ -209,7 +209,7 @@ class PluginSettingsActivity : BaseFragment, NotificationCenter.NotificationCent
 
     private fun addSwitch(layout: LinearLayout, context: Context, setting: SwitchSetting) {
         val key = setting.key ?: return
-        val cell = TextCell(context, resourceProvider)
+        val cell = TextCell(context, 23, false, true, resourceProvider)
         val checked = PluginsController.getInstance()
             .getPluginSettingBoolean(plugin.getId(), key, setting.defaultValue)
         cell.setTextAndCheck(setting.text ?: "", checked, false)
@@ -307,7 +307,14 @@ class PluginSettingsActivity : BaseFragment, NotificationCenter.NotificationCent
                 return@setOnClickListener
             }
             try {
-                setting.onClickCallback?.call()
+                val cb = setting.onClickCallback
+                if (cb != null) {
+                    try {
+                        cb.call(cell)
+                    } catch (_: Throwable) {
+                        cb.call()
+                    }
+                }
             } catch (e: Exception) {
                 FileLog.e(e)
             }
@@ -322,7 +329,14 @@ class PluginSettingsActivity : BaseFragment, NotificationCenter.NotificationCent
             layout.addView(view, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
             view.setOnClickListener {
                 try {
-                    setting.onClickCallback?.call()
+                    val cb = setting.onClickCallback
+                    if (cb != null) {
+                        try {
+                            cb.call(view)
+                        } catch (_: Throwable) {
+                            cb.call()
+                        }
+                    }
                 } catch (e: Exception) {
                     FileLog.e(e)
                 }
@@ -335,7 +349,11 @@ class PluginSettingsActivity : BaseFragment, NotificationCenter.NotificationCent
         val callback = setting.onLongClickCallback ?: return
         view.setOnLongClickListener {
             try {
-                callback.call()
+                try {
+                    callback.call(it)
+                } catch (_: Throwable) {
+                    callback.call()
+                }
             } catch (e: Exception) {
                 FileLog.e(e)
             }
