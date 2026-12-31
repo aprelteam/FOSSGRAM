@@ -116,27 +116,21 @@ add_library(tgnet STATIC
         tgnet/ApiScheme.cpp
         tgnet/BuffersStorage.cpp
         tgnet/ByteArray.cpp
-        tgnet/ByteStream.cpp
-        tgnet/Connection.cpp
-        tgnet/ConnectionSession.cpp
         tgnet/ConnectionsManager.cpp
-        tgnet/TLSHello.cpp
-        tgnet/ConnectionSocket.cpp
         tgnet/Datacenter.cpp
         tgnet/EventObject.cpp
         tgnet/FileLog.cpp
         tgnet/MTProtoScheme.cpp
         tgnet/NativeByteBuffer.cpp
         tgnet/Request.cpp
-        tgnet/Timer.cpp
         tgnet/TLObject.cpp
         tgnet/ProxyCheckInfo.cpp
-        tgnet/Handshake.cpp
+        tgnet/DhPrime.cpp
         tgnet/Config.cpp
         tgnet/EngineHost.cpp
         tgnet/ConnectionsManagerEngine.cpp)
-target_compile_options(tgnet PUBLIC
-        -Wall -frtti -finline-functions -ffast-math -Oz)
+target_compile_options(tgnet PRIVATE
+        -Wall -frtti -finline-functions -ffast-math)
 set_target_properties(tgnet PROPERTIES
         ANDROID_ARM_MODE arm)
 target_compile_definitions(tgnet PUBLIC
@@ -145,10 +139,9 @@ target_include_directories(tgnet PUBLIC
         third_party/boringssl/include
         openssl/include
         prebuild/include)
-# Every Rust library as one prebuilt static archive (prebuild/build_rust_bundle.sh): tlottie, tinyasr, tinylid,
+# Every Rust library as one prebuilt static archive (prebuild/build_rust_bundle.sh): tlottie, tinyasr (with tinylid),
 # Wallet Engine (gram-wallet), the MTProto engine and the widgets' client share (twidget_client) over a single copy of
-# the Rust standard library. The engine runs
-# tgnet's sessions in engine mode (tgnet/EngineHost.h), chosen by the debug switch SharedConfig.mtprotoRustEngine.
+# the Rust standard library. The engine runs tgnet's sessions (tgnet/EngineHost.h).
 add_library(tgrust STATIC IMPORTED)
 set_target_properties(tgrust PROPERTIES
         IMPORTED_LOCATION ${CMAKE_HOME_DIRECTORY}/prebuild/lib/${ANDROID_ABI}/libtgrust.a)
