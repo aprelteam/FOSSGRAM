@@ -1,16 +1,16 @@
-<p align="center">
+﻿<p align="center">
   <img src="metadata/code.svg" width="72" alt="FOSSGRAM">
 </p>
 
 <h1 align="center">FOSSGRAM</h1>
 
 <p align="center">
-  <b>Открытый проект Aprel Team</b><br>
-  Независимый клиент Telegram для Android без Google и проприетарных компонентов.
+  <b>РћС‚РєСЂС‹С‚С‹Р№ РїСЂРѕРµРєС‚ Aprel Team</b><br>
+  РќРµР·Р°РІРёСЃРёРјС‹Р№ РєР»РёРµРЅС‚ Telegram РґР»СЏ Android Р±РµР· Google Рё РїСЂРѕРїСЂРёРµС‚Р°СЂРЅС‹С… РєРѕРјРїРѕРЅРµРЅС‚РѕРІ.
 </p>
 
 <p align="center">
-  <a href="https://github.com/aprelteam/FOSSGRAM/releases"><img src="https://img.shields.io/badge/version-13.4.6%20(74219)-6e7781?labelColor=6e7781" alt="version"></a>
+  <a href="https://github.com/aprelteam/FOSSGRAM/releases"><img src="https://img.shields.io/badge/version-13.5.0%20(74949)-6e7781?labelColor=6e7781" alt="version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-6e7781?labelColor=6e7781" alt="license"></a>
 </p>
 
@@ -24,7 +24,7 @@
   <a href="https://aprelteam.by/fossgram"><img src="https://img.shields.io/badge/profile-aprelteam.by%2Ffossgram-6e7781?labelColor=6e7781" alt="FOSSGRAM profile"></a>
 </p>
 
-<p align="center"><b>Aprel Gram</b> — наш клиент, созданный на основе FOSSGRAM.</p>
+<p align="center"><b>Aprel Gram</b> вЂ” РЅР°С€ РєР»РёРµРЅС‚, СЃРѕР·РґР°РЅРЅС‹Р№ РЅР° РѕСЃРЅРѕРІРµ FOSSGRAM.</p>
 
 <p align="center">
   <a href="https://gram.aprelteam.by"><img src="https://img.shields.io/badge/site-gram.aprelteam.by-6e7781?labelColor=6e7781" alt="Aprel Gram website"></a><br>
@@ -32,134 +32,134 @@
 </p>
 
 <p align="center">
-  <b>🇷🇺 Русский</b> ·
-  <a href="README.be.md">🇧🇾 Беларуская</a> ·
-  <a href="README.zh.md">🇨🇳 中文</a> ·
-  <a href="README.en.md">🇬🇧 English</a>
+  <b>рџ‡·рџ‡є Р СѓСЃСЃРєРёР№</b> В·
+  <a href="README.be.md">рџ‡§рџ‡ѕ Р‘РµР»Р°СЂСѓСЃРєР°СЏ</a> В·
+  <a href="README.zh.md">рџ‡Ёрџ‡і дё­ж–‡</a> В·
+  <a href="README.en.md">рџ‡¬рџ‡§ English</a>
 </p>
 
 ---
 
-**FOSSGRAM** — независимый клиент Telegram для Android от **Aprel Team**. Без Google-сервисов и проприетарных зависимостей.
+**FOSSGRAM** вЂ” РЅРµР·Р°РІРёСЃРёРјС‹Р№ РєР»РёРµРЅС‚ Telegram РґР»СЏ Android РѕС‚ **Aprel Team**. Р‘РµР· Google-СЃРµСЂРІРёСЃРѕРІ Рё РїСЂРѕРїСЂРёРµС‚Р°СЂРЅС‹С… Р·Р°РІРёСЃРёРјРѕСЃС‚РµР№.
 
 | | |
 |---|---|
-| **Версия** | 13.4.6 (74219) |
-| **Пакет** | `by.aprelteam.fossgram` |
-| **Лицензия** | GPL-2.0 |
-| **Минимальная версия Android** | 7.0 (API 24) |
-| **Официальный канал** | <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelgram](https://t.me/aprelgram) |
-| **Официальный чат** | <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelgramchat](https://t.me/aprelgramchat) |
-| **Канал плагинов** | <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelplugins](https://t.me/aprelplugins) |
+| **Р’РµСЂСЃРёСЏ** | 13.5.0 (74949) |
+| **РџР°РєРµС‚** | `by.aprelteam.fossgram` |
+| **Р›РёС†РµРЅР·РёСЏ** | GPL-2.0 |
+| **РњРёРЅРёРјР°Р»СЊРЅР°СЏ РІРµСЂСЃРёСЏ Android** | 7.0 (API 24) |
+| **РћС„РёС†РёР°Р»СЊРЅС‹Р№ РєР°РЅР°Р»** | <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelgram](https://t.me/aprelgram) |
+| **РћС„РёС†РёР°Р»СЊРЅС‹Р№ С‡Р°С‚** | <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelgramchat](https://t.me/aprelgramchat) |
+| **РљР°РЅР°Р» РїР»Р°РіРёРЅРѕРІ** | <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelplugins](https://t.me/aprelplugins) |
 
-### FOSSGRAM в 2 вариантах
+### FOSSGRAM РІ 2 РІР°СЂРёР°РЅС‚Р°С…
 
-Обе сборки имеют одинаковые имя, версию и `applicationId`, один и тот же FOSSGRAM. Вторая версия отличается только наличием поддержки плагинов.
+РћР±Рµ СЃР±РѕСЂРєРё РёРјРµСЋС‚ РѕРґРёРЅР°РєРѕРІС‹Рµ РёРјСЏ, РІРµСЂСЃРёСЋ Рё `applicationId`, РѕРґРёРЅ Рё С‚РѕС‚ Р¶Рµ FOSSGRAM. Р’С‚РѕСЂР°СЏ РІРµСЂСЃРёСЏ РѕС‚Р»РёС‡Р°РµС‚СЃСЏ С‚РѕР»СЊРєРѕ РЅР°Р»РёС‡РёРµРј РїРѕРґРґРµСЂР¶РєРё РїР»Р°РіРёРЅРѕРІ.
 
-| Сборка | Плагины | Файл релиза |
+| РЎР±РѕСЂРєР° | РџР»Р°РіРёРЅС‹ | Р¤Р°Р№Р» СЂРµР»РёР·Р° |
 |---|---|---|
-| **Standard** | нет | `FOSSGRAM.v13.4.6.74219.apk` |
-| **Plugins** | есть | `FOSSGRAM.v13.4.6.74219.-.plugin.alpha.apk` |
+| **Standard** | РЅРµС‚ | `FOSSGRAM.v13.5.0.74949.apk` |
+| **Plugins** | РµСЃС‚СЊ | `FOSSGRAM.v13.5.0.74949.-.plugin.alpha.apk` |
 
-Обе собираются из одного исходного кода. Standard-сборка не содержит Python SDK, hook-библиотек и плагин-менеджера.
+РћР±Рµ СЃРѕР±РёСЂР°СЋС‚СЃСЏ РёР· РѕРґРЅРѕРіРѕ РёСЃС…РѕРґРЅРѕРіРѕ РєРѕРґР°. Standard-СЃР±РѕСЂРєР° РЅРµ СЃРѕРґРµСЂР¶РёС‚ Python SDK, hook-Р±РёР±Р»РёРѕС‚РµРє Рё РїР»Р°РіРёРЅ-РјРµРЅРµРґР¶РµСЂР°.
 
-### Что заменено и удалено
+### Р§С‚Рѕ Р·Р°РјРµРЅРµРЅРѕ Рё СѓРґР°Р»РµРЅРѕ
 
-- **Firebase Cloud Messaging** → собственный push-сервис Telegram, keep-alive включён по умолчанию.
-- **Google Maps / Fused Location** → OpenStreetMap (osmdroid) и системный `LocationManager`.
-- **Google Play Services Vision** → ZXing для QR-кодов и штрихкодов.
-- **ML Kit** → локальный эвристический определитель языка.
-- **Google Play Billing** → локальная FOSS-заглушка, оплата через счёт Telegram.
-- **Google Sign-In, Play Integrity, SafetyNet, reCAPTCHA, FPNV, Google Pay / Wallet, Chromecast, HockeyApp, Huawei Push** — удалены полностью.
-- **Проприетарные прекомпилированные библиотеки** → BoringSSL, FFmpeg, libvpx, libwebp и другие собираются из исходников.
-- **Эмодзи Google** → набор Noto/Twemoji.
-- **Реклама, аналитика и скрытые сетевые вызовы Google** — отсутствуют.
-- **Искусственные контентные ограничения** — не применяются.
+- **Firebase Cloud Messaging** в†’ СЃРѕР±СЃС‚РІРµРЅРЅС‹Р№ push-СЃРµСЂРІРёСЃ Telegram, keep-alive РІРєР»СЋС‡С‘РЅ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.
+- **Google Maps / Fused Location** в†’ OpenStreetMap (osmdroid) Рё СЃРёСЃС‚РµРјРЅС‹Р№ `LocationManager`.
+- **Google Play Services Vision** в†’ ZXing РґР»СЏ QR-РєРѕРґРѕРІ Рё С€С‚СЂРёС…РєРѕРґРѕРІ.
+- **ML Kit** в†’ Р»РѕРєР°Р»СЊРЅС‹Р№ СЌРІСЂРёСЃС‚РёС‡РµСЃРєРёР№ РѕРїСЂРµРґРµР»РёС‚РµР»СЊ СЏР·С‹РєР°.
+- **Google Play Billing** в†’ Р»РѕРєР°Р»СЊРЅР°СЏ FOSS-Р·Р°РіР»СѓС€РєР°, РѕРїР»Р°С‚Р° С‡РµСЂРµР· СЃС‡С‘С‚ Telegram.
+- **Google Sign-In, Play Integrity, SafetyNet, reCAPTCHA, FPNV, Google Pay / Wallet, Chromecast, HockeyApp, Huawei Push** вЂ” СѓРґР°Р»РµРЅС‹ РїРѕР»РЅРѕСЃС‚СЊСЋ.
+- **РџСЂРѕРїСЂРёРµС‚Р°СЂРЅС‹Рµ РїСЂРµРєРѕРјРїРёР»РёСЂРѕРІР°РЅРЅС‹Рµ Р±РёР±Р»РёРѕС‚РµРєРё** в†’ BoringSSL, FFmpeg, libvpx, libwebp Рё РґСЂСѓРіРёРµ СЃРѕР±РёСЂР°СЋС‚СЃСЏ РёР· РёСЃС…РѕРґРЅРёРєРѕРІ.
+- **Р­РјРѕРґР·Рё Google** в†’ РЅР°Р±РѕСЂ Noto/Twemoji.
+- **Р РµРєР»Р°РјР°, Р°РЅР°Р»РёС‚РёРєР° Рё СЃРєСЂС‹С‚С‹Рµ СЃРµС‚РµРІС‹Рµ РІС‹Р·РѕРІС‹ Google** вЂ” РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‚.
+- **РСЃРєСѓСЃСЃС‚РІРµРЅРЅС‹Рµ РєРѕРЅС‚РµРЅС‚РЅС‹Рµ РѕРіСЂР°РЅРёС‡РµРЅРёСЏ** вЂ” РЅРµ РїСЂРёРјРµРЅСЏСЋС‚СЃСЏ.
 
-### Честные ограничения
+### Р§РµСЃС‚РЅС‹Рµ РѕРіСЂР°РЅРёС‡РµРЅРёСЏ
 
-- Chromecast, Google Pay, распознавание лиц и сегментация объектов, reCAPTCHA и FPNV **намеренно недоступны**: это FOSS-заглушки, а не ошибки.
-- В plugins-сборке поддерживаются только `armeabi-v7a` и `arm64-v8a`, потому что hook-библиотеки (FOSSHOOK / LSPlant) не имеют x86-сборок.
-- API-ключи Telegram не поставляются с исходниками: для собственной сборки нужны свои `api_id` и `api_hash`.
+- Chromecast, Google Pay, СЂР°СЃРїРѕР·РЅР°РІР°РЅРёРµ Р»РёС† Рё СЃРµРіРјРµРЅС‚Р°С†РёСЏ РѕР±СЉРµРєС‚РѕРІ, reCAPTCHA Рё FPNV **РЅР°РјРµСЂРµРЅРЅРѕ РЅРµРґРѕСЃС‚СѓРїРЅС‹**: СЌС‚Рѕ FOSS-Р·Р°РіР»СѓС€РєРё, Р° РЅРµ РѕС€РёР±РєРё.
+- Р’ plugins-СЃР±РѕСЂРєРµ РїРѕРґРґРµСЂР¶РёРІР°СЋС‚СЃСЏ С‚РѕР»СЊРєРѕ `armeabi-v7a` Рё `arm64-v8a`, РїРѕС‚РѕРјСѓ С‡С‚Рѕ hook-Р±РёР±Р»РёРѕС‚РµРєРё (FOSSHOOK / LSPlant) РЅРµ РёРјРµСЋС‚ x86-СЃР±РѕСЂРѕРє.
+- API-РєР»СЋС‡Рё Telegram РЅРµ РїРѕСЃС‚Р°РІР»СЏСЋС‚СЃСЏ СЃ РёСЃС…РѕРґРЅРёРєР°РјРё: РґР»СЏ СЃРѕР±СЃС‚РІРµРЅРЅРѕР№ СЃР±РѕСЂРєРё РЅСѓР¶РЅС‹ СЃРІРѕРё `api_id` Рё `api_hash`.
 
-### Плагины
+### РџР»Р°РіРёРЅС‹
 
-Plugins-сборка содержит полноценный менеджер плагинов: список установленных, настоящие переключатели, настройки, разрешения, карантин и установку из файла прямо из FOSSGRAM.
+Plugins-СЃР±РѕСЂРєР° СЃРѕРґРµСЂР¶РёС‚ РїРѕР»РЅРѕС†РµРЅРЅС‹Р№ РјРµРЅРµРґР¶РµСЂ РїР»Р°РіРёРЅРѕРІ: СЃРїРёСЃРѕРє СѓСЃС‚Р°РЅРѕРІР»РµРЅРЅС‹С…, РЅР°СЃС‚РѕСЏС‰РёРµ РїРµСЂРµРєР»СЋС‡Р°С‚РµР»Рё, РЅР°СЃС‚СЂРѕР№РєРё, СЂР°Р·СЂРµС€РµРЅРёСЏ, РєР°СЂР°РЅС‚РёРЅ Рё СѓСЃС‚Р°РЅРѕРІРєСѓ РёР· С„Р°Р№Р»Р° РїСЂСЏРјРѕ РёР· FOSSGRAM.
 
-Поддерживаемые источники и форматы:
+РџРѕРґРґРµСЂР¶РёРІР°РµРјС‹Рµ РёСЃС‚РѕС‡РЅРёРєРё Рё С„РѕСЂРјР°С‚С‹:
 
-- **Python-плагины** — `.plugin`, `.plugin.zip`, `.py`, `.py.zip`.
-- **Elyx-архивы** — `.elyx`, `.eaf`, `.elyx.zip`, `.eaf.zip`.
-- **JavaScript-плагины** — `.js`, `.mjs`, `.cjs`, `.js.zip`, `.inu.js` (распознаются, проверяются и устанавливаются в изолированное хранилище).
-- **Java / DEX / Xposed** — `.jar`, `.dex`, `.xposed`, `.xposed.jar`, `.xposed.dex` (распознаются и проверяются; запуск зависит от доступного runtime).
-- **Псевдонимы** — `.meow`, `.aptm`, `.meow.zip`, `.aptm.zip`; содержимое не переписывается, формат определяется по сигнатуре.
+- **Python-РїР»Р°РіРёРЅС‹** вЂ” `.plugin`, `.plugin.zip`, `.py`, `.py.zip`.
+- **Elyx-Р°СЂС…РёРІС‹** вЂ” `.elyx`, `.eaf`, `.elyx.zip`, `.eaf.zip`.
+- **JavaScript-РїР»Р°РіРёРЅС‹** вЂ” `.js`, `.mjs`, `.cjs`, `.js.zip`, `.inu.js` (СЂР°СЃРїРѕР·РЅР°СЋС‚СЃСЏ, РїСЂРѕРІРµСЂСЏСЋС‚СЃСЏ Рё СѓСЃС‚Р°РЅР°РІР»РёРІР°СЋС‚СЃСЏ РІ РёР·РѕР»РёСЂРѕРІР°РЅРЅРѕРµ С…СЂР°РЅРёР»РёС‰Рµ).
+- **Java / DEX / Xposed** вЂ” `.jar`, `.dex`, `.xposed`, `.xposed.jar`, `.xposed.dex` (СЂР°СЃРїРѕР·РЅР°СЋС‚СЃСЏ Рё РїСЂРѕРІРµСЂСЏСЋС‚СЃСЏ; Р·Р°РїСѓСЃРє Р·Р°РІРёСЃРёС‚ РѕС‚ РґРѕСЃС‚СѓРїРЅРѕРіРѕ runtime).
+- **РџСЃРµРІРґРѕРЅРёРјС‹** вЂ” `.meow`, `.aptm`, `.meow.zip`, `.aptm.zip`; СЃРѕРґРµСЂР¶РёРјРѕРµ РЅРµ РїРµСЂРµРїРёСЃС‹РІР°РµС‚СЃСЏ, С„РѕСЂРјР°С‚ РѕРїСЂРµРґРµР»СЏРµС‚СЃСЏ РїРѕ СЃРёРіРЅР°С‚СѓСЂРµ.
 
-Установить плагин можно тремя способами:
+РЈСЃС‚Р°РЅРѕРІРёС‚СЊ РїР»Р°РіРёРЅ РјРѕР¶РЅРѕ С‚СЂРµРјСЏ СЃРїРѕСЃРѕР±Р°РјРё:
 
-1. Из самого FOSSGRAM: **Настройки → Плагины → Установить из файла**.
-2. Открыть файл плагина в файловом менеджере или нажать на него в чате — FOSSGRAM примет `VIEW`/`SEND`-intent.
-3. Отправить файл в чат и нажать «Установить».
+1. РР· СЃР°РјРѕРіРѕ FOSSGRAM: **РќР°СЃС‚СЂРѕР№РєРё в†’ РџР»Р°РіРёРЅС‹ в†’ РЈСЃС‚Р°РЅРѕРІРёС‚СЊ РёР· С„Р°Р№Р»Р°**.
+2. РћС‚РєСЂС‹С‚СЊ С„Р°Р№Р» РїР»Р°РіРёРЅР° РІ С„Р°Р№Р»РѕРІРѕРј РјРµРЅРµРґР¶РµСЂРµ РёР»Рё РЅР°Р¶Р°С‚СЊ РЅР° РЅРµРіРѕ РІ С‡Р°С‚Рµ вЂ” FOSSGRAM РїСЂРёРјРµС‚ `VIEW`/`SEND`-intent.
+3. РћС‚РїСЂР°РІРёС‚СЊ С„Р°Р№Р» РІ С‡Р°С‚ Рё РЅР°Р¶Р°С‚СЊ В«РЈСЃС‚Р°РЅРѕРІРёС‚СЊВ».
 
-Перед установкой FOSSGRAM:
+РџРµСЂРµРґ СѓСЃС‚Р°РЅРѕРІРєРѕР№ FOSSGRAM:
 
-- читает метаданные и проверяет `id`, версию приложения и версию SDK;
-- проверяет содержимое архива и отклоняет небезопасные пути (zip-slip, абсолютные пути, слишком большие файлы);
-- выполняет статический анализ возможностей (сеть, файлы, хуки, JVM, DEX, Xposed);
-- показывает запрашиваемые разрешения и выдаёт их только после подтверждения;
-- ведёт журнал действий плагина (audit log), который плагин не может очистить;
-- поддерживает уровни доверия `unknown` / `trusted` / `isolated` и безопасный режим (safe mode);
-- блокирует установку из неизвестных источников, пока пользователь явно не разрешит её в настройках.
+- С‡РёС‚Р°РµС‚ РјРµС‚Р°РґР°РЅРЅС‹Рµ Рё РїСЂРѕРІРµСЂСЏРµС‚ `id`, РІРµСЂСЃРёСЋ РїСЂРёР»РѕР¶РµРЅРёСЏ Рё РІРµСЂСЃРёСЋ SDK;
+- РїСЂРѕРІРµСЂСЏРµС‚ СЃРѕРґРµСЂР¶РёРјРѕРµ Р°СЂС…РёРІР° Рё РѕС‚РєР»РѕРЅСЏРµС‚ РЅРµР±РµР·РѕРїР°СЃРЅС‹Рµ РїСѓС‚Рё (zip-slip, Р°Р±СЃРѕР»СЋС‚РЅС‹Рµ РїСѓС‚Рё, СЃР»РёС€РєРѕРј Р±РѕР»СЊС€РёРµ С„Р°Р№Р»С‹);
+- РІС‹РїРѕР»РЅСЏРµС‚ СЃС‚Р°С‚РёС‡РµСЃРєРёР№ Р°РЅР°Р»РёР· РІРѕР·РјРѕР¶РЅРѕСЃС‚РµР№ (СЃРµС‚СЊ, С„Р°Р№Р»С‹, С…СѓРєРё, JVM, DEX, Xposed);
+- РїРѕРєР°Р·С‹РІР°РµС‚ Р·Р°РїСЂР°С€РёРІР°РµРјС‹Рµ СЂР°Р·СЂРµС€РµРЅРёСЏ Рё РІС‹РґР°С‘С‚ РёС… С‚РѕР»СЊРєРѕ РїРѕСЃР»Рµ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ;
+- РІРµРґС‘С‚ Р¶СѓСЂРЅР°Р» РґРµР№СЃС‚РІРёР№ РїР»Р°РіРёРЅР° (audit log), РєРѕС‚РѕСЂС‹Р№ РїР»Р°РіРёРЅ РЅРµ РјРѕР¶РµС‚ РѕС‡РёСЃС‚РёС‚СЊ;
+- РїРѕРґРґРµСЂР¶РёРІР°РµС‚ СѓСЂРѕРІРЅРё РґРѕРІРµСЂРёСЏ `unknown` / `trusted` / `isolated` Рё Р±РµР·РѕРїР°СЃРЅС‹Р№ СЂРµР¶РёРј (safe mode);
+- Р±Р»РѕРєРёСЂСѓРµС‚ СѓСЃС‚Р°РЅРѕРІРєСѓ РёР· РЅРµРёР·РІРµСЃС‚РЅС‹С… РёСЃС‚РѕС‡РЅРёРєРѕРІ, РїРѕРєР° РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ СЏРІРЅРѕ РЅРµ СЂР°Р·СЂРµС€РёС‚ РµС‘ РІ РЅР°СЃС‚СЂРѕР№РєР°С….
 
-### Уведомления
+### РЈРІРµРґРѕРјР»РµРЅРёСЏ
 
-Постоянное уведомление, фоновая работа и скрытие канала: [Notifications.md](Notifications.md).
+РџРѕСЃС‚РѕСЏРЅРЅРѕРµ СѓРІРµРґРѕРјР»РµРЅРёРµ, С„РѕРЅРѕРІР°СЏ СЂР°Р±РѕС‚Р° Рё СЃРєСЂС‹С‚РёРµ РєР°РЅР°Р»Р°: [Notifications.md](Notifications.md).
 
-### Сообщество
+### РЎРѕРѕР±С‰РµСЃС‚РІРѕ
 
-- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Официальный канал** — [t.me/aprelgram](https://t.me/aprelgram)
-- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Официальный чат** — [t.me/aprelgramchat](https://t.me/aprelgramchat)
-- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Канал плагинов** — [t.me/aprelplugins](https://t.me/aprelplugins)
+- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **РћС„РёС†РёР°Р»СЊРЅС‹Р№ РєР°РЅР°Р»** вЂ” [t.me/aprelgram](https://t.me/aprelgram)
+- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **РћС„РёС†РёР°Р»СЊРЅС‹Р№ С‡Р°С‚** вЂ” [t.me/aprelgramchat](https://t.me/aprelgramchat)
+- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **РљР°РЅР°Р» РїР»Р°РіРёРЅРѕРІ** вЂ” [t.me/aprelplugins](https://t.me/aprelplugins)
 - <img src="metadata/fa-discord.svg" width="16" height="16" alt=""> [Discord](https://discord.aprelteam.by)
 - <img src="metadata/fa-matrix.svg" width="16" height="16" alt=""> [Matrix](https://matrix.aprelteam.by)
 - <img src="metadata/fa-code.svg" width="16" height="16" alt=""> [Aprel Code](https://code.aprelteam.by/aprelkun/fossgram)
 - <img src="metadata/fa-bug.svg" width="16" height="16" alt=""> [Aprel Forum](https://forum.aprelteam.by/mur/fossgram/?id=1014)
-- <img src="metadata/globe.svg" width="16" height="16" alt=""> [FOSSGRAM — официальный сайт](https://fossgram.aprelteam.by)
-- <img src="metadata/cat-paw.svg" width="16" height="16" alt=""> [FOSSGRAM — визитка](https://aprelteam.by/fossgram)
+- <img src="metadata/globe.svg" width="16" height="16" alt=""> [FOSSGRAM вЂ” РѕС„РёС†РёР°Р»СЊРЅС‹Р№ СЃР°Р№С‚](https://fossgram.aprelteam.by)
+- <img src="metadata/cat-paw.svg" width="16" height="16" alt=""> [FOSSGRAM вЂ” РІРёР·РёС‚РєР°](https://aprelteam.by/fossgram)
 
 ### Aprel Gram
 
-**Aprel Gram** создан на основе FOSSGRAM. Канал и чат у проекта те же:
+**Aprel Gram** СЃРѕР·РґР°РЅ РЅР° РѕСЃРЅРѕРІРµ FOSSGRAM. РљР°РЅР°Р» Рё С‡Р°С‚ Сѓ РїСЂРѕРµРєС‚Р° С‚Рµ Р¶Рµ:
 
 - <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelgram](https://t.me/aprelgram)
 - <img src="metadata/telegram.svg" width="16" height="16" alt=""> [@aprelgramchat](https://t.me/aprelgramchat)
-- <img src="metadata/globe.svg" width="16" height="16" alt=""> [Aprel Gram — официальный сайт](https://gram.aprelteam.by)
-- <img src="metadata/cat-paw.svg" width="16" height="16" alt=""> [Aprel Gram — визитка](https://aprelteam.by/gram)
+- <img src="metadata/globe.svg" width="16" height="16" alt=""> [Aprel Gram вЂ” РѕС„РёС†РёР°Р»СЊРЅС‹Р№ СЃР°Р№С‚](https://gram.aprelteam.by)
+- <img src="metadata/cat-paw.svg" width="16" height="16" alt=""> [Aprel Gram вЂ” РІРёР·РёС‚РєР°](https://aprelteam.by/gram)
 
 
-### Поддержать проект
+### РџРѕРґРґРµСЂР¶Р°С‚СЊ РїСЂРѕРµРєС‚
 
 [![Donate](https://img.shields.io/badge/donate-aprelteam.by-6e7781?style=for-the-badge&labelColor=6e7781)](https://donate.aprelteam.by)
 
-### Сборка
+### РЎР±РѕСЂРєР°
 
-Требования: Android Studio 2025.1.4+, Android SDK 36, build-tools 36.0.0, NDK **29.0.14206865** (нужен LLVM 21 для LSPlant), CMake 3.22.1, JDK 17.
+РўСЂРµР±РѕРІР°РЅРёСЏ: Android Studio 2025.1.4+, Android SDK 36, build-tools 36.0.0, NDK **29.0.14206865** (РЅСѓР¶РµРЅ LLVM 21 РґР»СЏ LSPlant), CMake 3.22.1, JDK 17.
 
-1. Клонируйте репозиторий вместе с подмодулями:
+1. РљР»РѕРЅРёСЂСѓР№С‚Рµ СЂРµРїРѕР·РёС‚РѕСЂРёР№ РІРјРµСЃС‚Рµ СЃ РїРѕРґРјРѕРґСѓР»СЏРјРё:
    ```bash
    git clone --recursive https://github.com/aprelteam/FOSSGRAM.git
    ```
-   Если забыли `--recursive`:
+   Р•СЃР»Рё Р·Р°Р±С‹Р»Рё `--recursive`:
    ```bash
    git submodule update --init --recursive --depth=1 --jobs 4
    ```
-2. Создайте `local.properties` с `sdk.dir=/path/to/Android/Sdk` или задайте `ANDROID_HOME`.
-3. Создайте `TMessagesProj/API_KEYS` со своими ключами (файл обязателен):
+2. РЎРѕР·РґР°Р№С‚Рµ `local.properties` СЃ `sdk.dir=/path/to/Android/Sdk` РёР»Рё Р·Р°РґР°Р№С‚Рµ `ANDROID_HOME`.
+3. РЎРѕР·РґР°Р№С‚Рµ `TMessagesProj/API_KEYS` СЃРѕ СЃРІРѕРёРјРё РєР»СЋС‡Р°РјРё (С„Р°Р№Р» РѕР±СЏР·Р°С‚РµР»РµРЅ):
    ```
    APP_ID = 12345
    APP_HASH = aaaaaaaabbbbbbccccccfffffff001122
    ```
-   Публичный `api_id = 4` заблокирован: Telegram отвечает на него `API_ID_PUBLISHED_FLOOD`. Ключи можно получить на https://core.telegram.org/api/obtaining_api_id.
-4. Соберите нужный вариант:
+   РџСѓР±Р»РёС‡РЅС‹Р№ `api_id = 4` Р·Р°Р±Р»РѕРєРёСЂРѕРІР°РЅ: Telegram РѕС‚РІРµС‡Р°РµС‚ РЅР° РЅРµРіРѕ `API_ID_PUBLISHED_FLOOD`. РљР»СЋС‡Рё РјРѕР¶РЅРѕ РїРѕР»СѓС‡РёС‚СЊ РЅР° https://core.telegram.org/api/obtaining_api_id.
+4. РЎРѕР±РµСЂРёС‚Рµ РЅСѓР¶РЅС‹Р№ РІР°СЂРёР°РЅС‚:
    ```bash
    # Standard
    ./gradlew :TMessagesProj_App:assembleAfatRelease
@@ -168,24 +168,25 @@ Plugins-сборка содержит полноценный менеджер п
    ./gradlew :TMessagesProj_App:assembleAfatPluginsRelease
    ```
 
-APK появится в `TMessagesProj_App/build/outputs/apk/afat/` или `.../afatPlugins/`.
+APK РїРѕСЏРІРёС‚СЃСЏ РІ `TMessagesProj_App/build/outputs/apk/afat/` РёР»Рё `.../afatPlugins/`.
 
-Для release-сборки нужен `TMessagesProj/config/release.keystore` и параметры `RELEASE_*` в `gradle.properties`.
+Р”Р»СЏ release-СЃР±РѕСЂРєРё РЅСѓР¶РµРЅ `TMessagesProj/config/release.keystore` Рё РїР°СЂР°РјРµС‚СЂС‹ `RELEASE_*` РІ `gradle.properties`.
 
-### Сборка на GitHub
+### РЎР±РѕСЂРєР° РЅР° GitHub
 
-Workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) собирает обе сборки по тегу `v*` или вручную (Actions → Run workflow). Нужны secrets:
+Workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) СЃРѕР±РёСЂР°РµС‚ РѕР±Рµ СЃР±РѕСЂРєРё РїРѕ С‚РµРіСѓ `v*` РёР»Рё РІСЂСѓС‡РЅСѓСЋ (Actions в†’ Run workflow). РќСѓР¶РЅС‹ secrets:
 
-- `RELEASE_KEYSTORE_BASE64` — keystore в base64 (`base64 -w0 TMessagesProj/config/release.keystore`);
-- `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD`, `RELEASE_KEY_ALIAS` — параметры keystore;
-- `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` — собственные ключи приложения (не `4`).
+- `RELEASE_KEYSTORE_BASE64` вЂ” keystore РІ base64 (`base64 -w0 TMessagesProj/config/release.keystore`);
+- `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD`, `RELEASE_KEY_ALIAS` вЂ” РїР°СЂР°РјРµС‚СЂС‹ keystore;
+- `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` вЂ” СЃРѕР±СЃС‚РІРµРЅРЅС‹Рµ РєР»СЋС‡Рё РїСЂРёР»РѕР¶РµРЅРёСЏ (РЅРµ `4`).
 
-### Проверка релиза
+### РџСЂРѕРІРµСЂРєР° СЂРµР»РёР·Р°
 
 ```bash
-apksigner verify --print-certs "FOSSGRAM.v13.4.6.74219.apk"
-sha256sum "FOSSGRAM.v13.4.6.74219.apk"
+apksigner verify --print-certs "FOSSGRAM.v13.5.0.74949.apk"
+sha256sum "FOSSGRAM.v13.5.0.74949.apk"
 ```
 
-APK подписан релизным keystore проекта; сертификат должен содержать
-`CN=Oleg Aprel, O=Aprel Team`. GPG-подписи не используются.
+APK РїРѕРґРїРёСЃР°РЅ СЂРµР»РёР·РЅС‹Рј keystore РїСЂРѕРµРєС‚Р°; СЃРµСЂС‚РёС„РёРєР°С‚ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ
+`CN=Oleg Aprel, O=Aprel Team`. GPG-РїРѕРґРїРёСЃРё РЅРµ РёСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ.
+
