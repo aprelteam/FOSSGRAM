@@ -130,6 +130,7 @@ jobs:
           FILE="TMessagesProj_App/build/outputs/apk/afat/release/FOSSGRAM.v${NAME}.${CODE}.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$FILE" --clobber
+            gh release edit "$TAG" --notes-file /tmp/release_notes.md
           else
             gh release create "$TAG" "$FILE" --title "FOSSGRAM v${NAME} (${CODE})" --notes-file /tmp/release_notes.md
           fi

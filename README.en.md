@@ -24,7 +24,7 @@
   <a href="https://aprelteam.by/fossgram"><img src="https://img.shields.io/badge/profile-aprelteam.by%2Ffossgram-6e7781?labelColor=6e7781" alt="FOSSGRAM profile"></a>
 </p>
 
-<p align="center"><b>Aprel Gram</b> вЂ” our client, built on FOSSGRAM.</p>
+<p align="center"><b>Aprel Gram</b> — our client, built on FOSSGRAM.</p>
 
 <p align="center">
   <a href="https://gram.aprelteam.by"><img src="https://img.shields.io/badge/site-gram.aprelteam.by-6e7781?labelColor=6e7781" alt="Aprel Gram website"></a><br>
@@ -32,10 +32,10 @@
 </p>
 
 <p align="center">
-  <a href="README.md">рџ‡·рџ‡є Р СѓСЃСЃРєРёР№</a> В·
-  <a href="README.be.md">рџ‡§рџ‡ѕ Р‘РµР»Р°СЂСѓСЃРєР°СЏ</a> В·
-  <a href="README.zh.md">рџ‡Ёрџ‡і дё­ж–‡</a> В·
-  <b>рџ‡¬рџ‡§ English</b>
+  <a href="README.md">🇷🇺 Русский</a> ·
+  <a href="README.be.md">🇧🇾 Беларуская</a> ·
+  <a href="README.zh.md">🇨🇳 中文</a> ·
+  <b>🇬🇧 English</b>
 </p>
 
 ---
@@ -59,22 +59,22 @@ Both builds have the same name, version and `applicationId`; it is the same FOSS
 | Build | Plugins | Release file |
 |---|---|---|
 | **Standard** | no | `FOSSGRAM.v13.5.0.74949.apk` |
-| **Plugins** | yes | `FOSSGRAM.v13.5.0.74949.-.plugin.alpha.apk` |
+| **Plugins** | yes | `FOSSGRAM.v13.5.0.74949.Plugins.Test.apk` |
 
 Both are built from the same source. The Standard build does not include Python SDK, hook libraries or the plugin manager.
 
 ### Replaced and removed
 
-- **Firebase Cloud Messaging** в†’ Telegram's own push service, keep-alive enabled by default.
-- **Google Maps / Fused Location** в†’ OpenStreetMap (osmdroid) and the system `LocationManager`.
-- **Google Play Services Vision** в†’ ZXing for QR codes and barcodes.
-- **ML Kit** в†’ local heuristic language detection.
-- **Google Play Billing** в†’ local FOSS shim; purchases go through Telegram invoice billing.
-- **Google Sign-In, Play Integrity, SafetyNet, reCAPTCHA, FPNV, Google Pay / Wallet, Chromecast, HockeyApp, Huawei Push** вЂ” removed completely.
-- **Proprietary prebuilt libraries** в†’ BoringSSL, FFmpeg, libvpx, libwebp and others are built from source.
-- **Google emoji** в†’ Noto/Twemoji artwork.
-- **Ads, analytics and hidden Google network calls** вЂ” none.
-- **Artificial content restrictions** вЂ” none.
+- **Firebase Cloud Messaging** → Telegram's own push service, keep-alive enabled by default.
+- **Google Maps / Fused Location** → OpenStreetMap (osmdroid) and the system `LocationManager`.
+- **Google Play Services Vision** → ZXing for QR codes and barcodes.
+- **ML Kit** → local heuristic language detection.
+- **Google Play Billing** → local FOSS shim; purchases go through Telegram invoice billing.
+- **Google Sign-In, Play Integrity, SafetyNet, reCAPTCHA, FPNV, Google Pay / Wallet, Chromecast, HockeyApp, Huawei Push** — removed completely.
+- **Proprietary prebuilt libraries** → BoringSSL, FFmpeg, libvpx, libwebp and others are built from source.
+- **Google emoji** → Noto/Twemoji artwork.
+- **Ads, analytics and hidden Google network calls** — none.
+- **Artificial content restrictions** — none.
 
 ### Honest limitations
 
@@ -88,17 +88,17 @@ The plugins build includes a full plugin manager: installed list, real switches,
 
 Supported formats:
 
-- **Python plugins** вЂ” `.plugin`, `.plugin.zip`, `.py`, `.py.zip`.
-- **Elyx archives** вЂ” `.elyx`, `.eaf`, `.elyx.zip`, `.eaf.zip`.
-- **JavaScript plugins** вЂ” `.js`, `.mjs`, `.cjs`, `.js.zip`, `.inu.js` (recognized, checked and installed into isolated storage).
-- **Java / DEX / Xposed** вЂ” `.jar`, `.dex`, `.xposed`, `.xposed.jar`, `.xposed.dex` (recognized and checked; execution depends on the available runtime).
-- **Aliases** вЂ” `.meow`, `.aptm`, `.meow.zip`, `.aptm.zip`; contents are never rewritten, the format is detected by signature.
+- **Python plugins** — `.plugin`, `.plugin.zip`, `.py`, `.py.zip`.
+- **Elyx archives** — `.elyx`, `.eaf`, `.elyx.zip`, `.eaf.zip`.
+- **JavaScript plugins** — `.js`, `.mjs`, `.cjs`, `.js.zip`, `.inu.js` (recognized, checked and installed into isolated storage).
+- **Java / DEX / Xposed** — `.jar`, `.dex`, `.xposed`, `.xposed.jar`, `.xposed.dex` (recognized and checked; execution depends on the available runtime).
+- **Aliases** — `.meow`, `.aptm`, `.meow.zip`, `.aptm.zip`; contents are never rewritten, the format is detected by signature.
 
 You can install a plugin:
 
-1. In FOSSGRAM: **Settings в†’ Plugins в†’ Install from file**.
-2. Open a plugin file in a file manager or tap it in a chat вЂ” FOSSGRAM accepts `VIEW`/`SEND` intents.
-3. Send the file to a chat and tap вЂњInstallвЂќ.
+1. In FOSSGRAM: **Settings → Plugins → Install from file**.
+2. Open a plugin file in a file manager or tap it in a chat — FOSSGRAM accepts `VIEW`/`SEND` intents.
+3. Send the file to a chat and tap “Install”.
 
 Before installation FOSSGRAM:
 
@@ -116,9 +116,9 @@ Persistent notification, background work and hiding the channel: [Notifications.
 
 ### Community
 
-- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Official channel** вЂ” [t.me/aprelgram](https://t.me/aprelgram)
-- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Official chat** вЂ” [t.me/aprelgramchat](https://t.me/aprelgramchat)
-- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Plugins channel** вЂ” [t.me/aprelplugins](https://t.me/aprelplugins)
+- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Official channel** — [t.me/aprelgram](https://t.me/aprelgram)
+- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Official chat** — [t.me/aprelgramchat](https://t.me/aprelgramchat)
+- <img src="metadata/telegram.svg" width="16" height="16" alt=""> **Plugins channel** — [t.me/aprelplugins](https://t.me/aprelplugins)
 - <img src="metadata/fa-discord.svg" width="16" height="16" alt=""> [Discord](https://discord.aprelteam.by)
 - <img src="metadata/fa-matrix.svg" width="16" height="16" alt=""> [Matrix](https://matrix.aprelteam.by)
 - <img src="metadata/fa-code.svg" width="16" height="16" alt=""> [Aprel Code](https://code.aprelteam.by/aprelkun/fossgram)
@@ -174,11 +174,11 @@ A release build needs `TMessagesProj/config/release.keystore` and the `RELEASE_*
 
 ### GitHub build
 
-The [`.github/workflows/release.yml`](.github/workflows/release.yml) workflow builds both APKs on every `v*` tag push or manually (Actions в†’ Run workflow). Required secrets:
+The [`.github/workflows/release.yml`](.github/workflows/release.yml) workflow builds both APKs on every `v*` tag push or manually (Actions → Run workflow). Required secrets:
 
-- `RELEASE_KEYSTORE_BASE64` вЂ” the keystore as base64 (`base64 -w0 TMessagesProj/config/release.keystore`);
-- `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD`, `RELEASE_KEY_ALIAS` вЂ” keystore credentials;
-- `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` вЂ” your own app credentials (`api_id` must not be `4`).
+- `RELEASE_KEYSTORE_BASE64` — the keystore as base64 (`base64 -w0 TMessagesProj/config/release.keystore`);
+- `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD`, `RELEASE_KEY_ALIAS` — keystore credentials;
+- `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` — your own app credentials (`api_id` must not be `4`).
 
 ### Verifying a release
 
