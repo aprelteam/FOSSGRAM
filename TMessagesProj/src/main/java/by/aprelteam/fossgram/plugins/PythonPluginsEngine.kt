@@ -72,6 +72,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.*
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.UItem
@@ -2421,7 +2422,7 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                 }
             }
 
-            class PythonSdkUpdateInfo : TLRPC.TL_help_appUpdate() {
+            class PythonSdkUpdateInfo : TLGen_help_AppUpdate_appUpdate() {
                 var message: TLRPC.Message? = null
                 internal var account = UserConfig.selectedAccount
                 var available = false
@@ -2707,7 +2708,7 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
             }
 
             @JvmStatic
-            fun parsePythonSdkUpdateResponse(res: TLRPC.TL_messages_channelMessages): PythonSdkUpdateInfo? {
+            fun parsePythonSdkUpdateResponse(res: TLGen_messages_Messages_channelMessages): PythonSdkUpdateInfo? {
                 val update = PythonSdkUpdateInfo()
                 for (msg in res.messages) {
                     if (msg !is TLRPC.TL_message || TextUtils.isEmpty(msg.message) || msg.media !is TLRPC.TL_messageMediaDocument) {

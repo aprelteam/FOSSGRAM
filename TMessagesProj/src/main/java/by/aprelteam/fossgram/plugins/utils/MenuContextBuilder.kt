@@ -17,6 +17,7 @@ package by.aprelteam.fossgram.plugins.utils
 import android.content.Context
 import org.telegram.messenger.MessageObject
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.*
 import org.telegram.tgnet.tl.TL_bots
 import org.telegram.ui.ActionBar.BaseFragment
 
@@ -72,7 +73,7 @@ class MenuContextBuilder private constructor() {
         return this
     }
 
-    fun withBotInfo(botInfo: TL_bots.BotInfo?): MenuContextBuilder {
+    fun withBotInfo(botInfo: TLGen_BotInfo?): MenuContextBuilder {
         if (botInfo != null) {
             contextData["botInfo"] = botInfo
         }

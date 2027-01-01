@@ -15,6 +15,7 @@ import org.telegram.messenger.FileLoader
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessageObject
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.*
 import java.io.File
 
 object TelegramUpdateSource {
@@ -23,7 +24,7 @@ object TelegramUpdateSource {
     fun search(
         account: Int,
         query: String,
-        callback: (TLRPC.TL_messages_channelMessages?, TLRPC.TL_error?) -> Unit,
+        callback: (TLGen_messages_Messages_channelMessages?, TLRPC.TL_error?) -> Unit,
     ) {
         // Remote SDK updates are not published for FOSSGRAM yet.
         AndroidUtilities.runOnUIThread { callback(null, null) }

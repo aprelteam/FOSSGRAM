@@ -17,6 +17,7 @@ package by.aprelteam.fossgram.plugins.hooks
 import org.telegram.messenger.SendMessagesHelper
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.*
 
 interface PluginsHooks {
     fun executePreRequestHook(requestName: String, account: Int, request: TLObject): TLObject?

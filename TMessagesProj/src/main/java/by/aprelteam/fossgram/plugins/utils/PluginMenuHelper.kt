@@ -20,7 +20,7 @@ object PluginMenuHelper {
     private val optionIdsByRecordKey = HashMap<String, Int>()
     private var nextOptionId = OPTION_BASE
 
-    private data class MessageMenuEntry(
+    internal data class MessageMenuEntry(
         val record: MenuItemRecord,
         val contextData: Map<String, Any>
     )
