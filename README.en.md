@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="metadata/code.svg" width="72" alt="FOSSGRAM">
 </p>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aprelteam/FOSSGRAM/releases"><img src="https://img.shields.io/badge/version-13.4.6%20(74219)-6e7781?labelColor=6e7781" alt="version"></a>
+  <a href="https://github.com/aprelteam/FOSSGRAM/releases"><img src="https://img.shields.io/badge/version-13.5.0%20(74949)-6e7781?labelColor=6e7781" alt="version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-6e7781?labelColor=6e7781" alt="license"></a>
 </p>
 
@@ -44,7 +44,7 @@
 
 | | |
 |---|---|
-| **Version** | 13.4.6 (74219) |
+| **Version** | 13.5.0 (74949) |
 | **Package** | `by.aprelteam.fossgram` |
 | **License** | GPL-2.0 |
 | **Minimum Android** | 7.0 (API 24) |
@@ -58,8 +58,8 @@ Both builds have the same name, version and `applicationId`; it is the same FOSS
 
 | Build | Plugins | Release file |
 |---|---|---|
-| **Standard** | no | `FOSSGRAM.v13.4.6.74219.apk` |
-| **Plugins** | yes | `FOSSGRAM.v13.4.6.74219.-.plugin.alpha.apk` |
+| **Standard** | no | `FOSSGRAM.v13.5.0.74949.apk` |
+| **Plugins** | yes | `FOSSGRAM.v13.5.0.74949.Plugins.Test.apk` |
 
 Both are built from the same source. The Standard build does not include Python SDK, hook libraries or the plugin manager.
 
@@ -183,9 +183,10 @@ The [`.github/workflows/release.yml`](.github/workflows/release.yml) workflow bu
 ### Verifying a release
 
 ```bash
-apksigner verify --print-certs "FOSSGRAM.v13.4.6.74219.apk"
-sha256sum "FOSSGRAM.v13.4.6.74219.apk"
+apksigner verify --print-certs "FOSSGRAM.v13.5.0.74949.apk"
+sha256sum "FOSSGRAM.v13.5.0.74949.apk"
 ```
 
 The APK is signed with the project's release keystore; the certificate must contain
 `CN=Oleg Aprel, O=Aprel Team`. No GPG signatures are used.
+
