@@ -110,6 +110,7 @@
 -keep class com.chaquo.** { *; }
 -keep class com.android.dx.** { *; }
 -keep class org.mvel2.** { *; }
+-dontwarn javax.script.**
 
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize
