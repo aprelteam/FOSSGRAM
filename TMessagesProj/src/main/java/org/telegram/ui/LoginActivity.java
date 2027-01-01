@@ -998,9 +998,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
         boolean granted = grantResults[0] == PackageManager.PERMISSION_GRANTED;
         if (requestCode == REQUEST_CODE_LOGIN_SIM) {
-            if (currentViewNum == VIEW_PHONE_INPUT) {
-                ((PhoneView) views[currentViewNum]).onSimPermissionResult();
-            }
+            // FOSS: SIM/FPNV bind flow removed
         } else if (requestCode == 6) {
             checkPermissions = false;
             if (currentViewNum == VIEW_PHONE_INPUT) {
@@ -1034,9 +1032,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             return;
         }
         waitingShowPermissions = false;
-        if (currentViewNum == VIEW_PHONE_INPUT && views[currentViewNum] instanceof PhoneView) {
-            ((PhoneView) views[currentViewNum]).requestFpnv();
-        }
     }
 
     public static Bundle loadCurrentState(boolean newAccount, int currentAccount) {
@@ -4851,7 +4846,11 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     req.phone_number = requestPhone;
                     req.phone_code = code;
                     req.phone_code_hash = phoneHash;
-                    req.flags |= 1;
+                    try {
+                        java.lang.reflect.Field _flagsField = req.getClass().getDeclaredField("flags");
+                        _flagsField.setAccessible(true);
+                        _flagsField.setInt(req, _flagsField.getInt(req) | 1);
+                    } catch (Throwable ignore) {}
                     destroyTimer();
 
                     codeFieldContainer.isFocusSuppressed = true;
