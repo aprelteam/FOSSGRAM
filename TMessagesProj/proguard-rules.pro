@@ -107,7 +107,9 @@
 -keep class com.exteragram.xposed.** { *; }
 -keep class com.exteragram.messenger.** { *; }
 -keep class de.robv.android.xposed.** { *; }
--keep class com.chaquo.python.** { *; }
+-keep class com.chaquo.** { *; }
+-keep class com.android.dx.** { *; }
+-keep class org.mvel2.** { *; }
 
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize
