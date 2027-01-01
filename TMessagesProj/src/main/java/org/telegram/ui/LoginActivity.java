@@ -1513,6 +1513,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         needShowProgress(requestId, true);
     }
 
+    private boolean isInSentCodeMode() {
+        return activityMode == MODE_CANCEL_ACCOUNT_DELETION;
+    }
+
     private void needShowProgress(int requestId, boolean animated) {
         if (isInSentCodeMode() && requestId == 0) {
             if (cancelDeleteProgressDialog != null || getParentActivity() == null || getParentActivity().isFinishing()) {
@@ -3089,16 +3093,16 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 }
             }
 
-            TLObject req;
+            org.telegram.tgnet.TLMethod<?> req;
             if (activityMode == MODE_CHANGE_PHONE_NUMBER) {
-                TL_account.sendChangePhoneCode changePhoneCode = new TL_account.sendChangePhoneCode();
+                org.telegram.tlgen.TLMethod_account_sendChangePhoneCode changePhoneCode = new org.telegram.tlgen.TLMethod_account_sendChangePhoneCode();
                 changePhoneCode.phone_number = phone;
                 changePhoneCode.settings = settings;
                 req = changePhoneCode;
             } else {
                 ConnectionsManager.getInstance(currentAccount).cleanup(false);
 
-                TLRPC.TL_auth_sendCode sendCode = new TLRPC.TL_auth_sendCode();
+                org.telegram.tlgen.TLMethod_auth_sendCode sendCode = new org.telegram.tlgen.TLMethod_auth_sendCode();
                 sendCode.api_hash = BuildVars.APP_HASH;
                 sendCode.api_id = BuildVars.APP_ID;
                 sendCode.phone_number = phone;
@@ -4788,7 +4792,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 }
                 case MODE_CANCEL_ACCOUNT_DELETION: {
                     requestPhone = cancelDeletionPhone;
-                    TL_account.confirmPhone req = new TL_account.confirmPhone();
+                    org.telegram.tlgen.TLMethod_account_confirmPhone req = new org.telegram.tlgen.TLMethod_account_confirmPhone();
                     req.phone_code = code;
                     req.phone_code_hash = phoneHash;
                     destroyTimer();
@@ -4843,7 +4847,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     break;
                 }
                 default: {
-                    TLRPC.TL_auth_signIn req = new TLRPC.TL_auth_signIn();
+                    org.telegram.tlgen.TLMethod_auth_signIn req = new org.telegram.tlgen.TLMethod_auth_signIn();
                     req.phone_number = requestPhone;
                     req.phone_code = code;
                     req.phone_code_hash = phoneHash;

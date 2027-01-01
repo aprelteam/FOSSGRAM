@@ -10246,7 +10246,6 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     @UiThread
-    @UiThread
     public static void prepareSendingLocation(AccountInstance accountInstance, final Location location, final long dialog_id) {
         accountInstance.getMessagesStorage().getStorageQueue().postRunnable(() -> Utilities.stageQueue.postRunnable(() -> AndroidUtilities.runOnUIThread(() -> {
             CharSequence venueTitle = location.getExtras().getCharSequence("venueTitle");
