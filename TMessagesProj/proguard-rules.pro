@@ -103,12 +103,10 @@
 -keep class by.aprelteam.fossgram.** { *; }
 -keep interface by.aprelteam.fossgram.** { *; }
 -keep enum by.aprelteam.fossgram.** { *; }
--keep class com.exteragram.hook.** { *; }
--keep class com.exteragram.xposed.** { *; }
--keep class com.exteragram.messenger.** { *; }
+-keep class com.** { *; }
+-keep interface com.** { *; }
+-keep enum com.** { *; }
 -keep class de.robv.android.xposed.** { *; }
--keep class com.chaquo.** { *; }
--keep class com.android.dx.** { *; }
 -keep class org.mvel2.** { *; }
 -dontwarn javax.script.**
 

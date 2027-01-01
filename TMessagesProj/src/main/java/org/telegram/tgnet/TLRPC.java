@@ -48,6 +48,10 @@ import java.util.Objects;
 
 public class TLRPC {
 
+    // Compat aliases for old plugin code (13.5.0 tlgen renamed inner TL classes).
+    public static class TL_peerUser extends TLGen_Peer_peerUser {}
+    public static class TL_peerChannel extends TLGen_Peer_peerChannel {}
+
     //public static final int MESSAGE_FLAG_UNREAD             = 0x00000001;
     //public static final int MESSAGE_FLAG_OUT                = 0x00000002;
     public static final int MESSAGE_FLAG_FWD                = 0x00000004;

@@ -10977,6 +10977,10 @@
     <string name="PluginInstalled">%1$s installed</string>
     <string name="PluginDeleteConfirm">Delete %1$s?</string>
     <string name="PluginPermissions">Permissions</string>
+    <string name="PluginPin">Pin</string>
+    <string name="PluginUnpin">Unpin</string>
+    <string name="PluginShareAction">Share</string>
+    <string name="PluginInstallAction">Install</string>
     <string name="PluginTrustLevel">Trust level: %1$s</string>
     <string name="PluginTrustUnknown">unknown</string>
     <string name="PluginTrustTrusted">trusted</string>

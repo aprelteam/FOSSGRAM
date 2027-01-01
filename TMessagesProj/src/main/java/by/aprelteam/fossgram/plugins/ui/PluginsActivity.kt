@@ -441,13 +441,13 @@ class PluginsActivity : BaseFragment(), NotificationCenter.NotificationCenterDel
 
         val engine = PluginsController.getInstance().getPluginEngine(plugin.getId())
         if (engine != null) {
-            items.add(LocaleController.getString(R.string.Share))
+            items.add(LocaleController.getString(R.string.PluginShareAction))
             actions.add { engine.sharePlugin(plugin.getId()) }
         }
 
         items.add(
             LocaleController.getString(
-                if (PluginsController.isPluginPinned(plugin.getId())) R.string.Unpin else R.string.Pin
+                if (PluginsController.isPluginPinned(plugin.getId())) R.string.PluginUnpin else R.string.PluginPin
             )
         )
         actions.add {

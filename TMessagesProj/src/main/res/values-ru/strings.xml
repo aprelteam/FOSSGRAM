@@ -17,6 +17,10 @@
     <string name="PluginsSupportedFormats">Поддерживаемые форматы (.meow/.aptm — псевдонимы для всех):</string>
     <string name="PluginUnsupportedFormat">Формат или runtime плагина не поддерживается: %1$s</string>
 <string name="PluginPermissions">Разрешения</string>
+    <string name="PluginPin">Закрепить</string>
+    <string name="PluginUnpin">Открепить</string>
+    <string name="PluginShareAction">Поделиться</string>
+    <string name="PluginInstallAction">Установить</string>
 <string name="PluginTrustLevel">Уровень доверия: %1$s</string>
 <string name="PluginTrustUnknown">неизвестный</string>
 <string name="PluginTrustTrusted">доверенный</string>

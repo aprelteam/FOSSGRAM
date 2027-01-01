@@ -216,7 +216,7 @@ class InstallPluginBottomSheet(
         installButton = ButtonWithCounterView(activity, true, resourcesProvider).apply {
             setRound()
             setText(
-                LocaleController.getString(R.string.Install),
+                LocaleController.getString(R.string.PluginInstallAction),
                 false
             )
             isEnabled = true
@@ -384,7 +384,7 @@ class InstallPluginBottomSheet(
 
     private fun showError(message: String) {
         installButton.setLoading(false)
-        installButton.setText(LocaleController.getString(R.string.Install), true)
+        installButton.setText(LocaleController.getString(R.string.PluginInstallAction), true)
         if (TextUtils.isEmpty(message)) {
             return
         }
