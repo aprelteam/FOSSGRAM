@@ -5,7 +5,7 @@ set(TGCALLS_SOURCES
         tgcalls/tgcalls/av1/Av1TopLayerFactory.cpp
         tgcalls/tgcalls/av1/Av1TopStreamEncoder.cpp
         tgcalls/tgcalls/av1/Av1VideoCodecFactories.cpp
-        voip/svtav1_stub/SvtAv1Encoder_stub.cpp
+        tgcalls/tgcalls/av1/SvtAv1Encoder.cpp
         tgcalls/tgcalls/group/GroupAv1Decision.cpp
         tgcalls/tgcalls/group/GroupReferenceFieldTrials.cpp
         tgcalls/tgcalls/group/GroupVideoPayloadTypes.cpp

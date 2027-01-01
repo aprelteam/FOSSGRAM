@@ -53,7 +53,6 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.SQLite.SQLiteException;
 import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.messenger.ringtone.RingtoneDataStore;
-import org.telegram.messenger.simbinding.SimBindController;
 import org.telegram.messenger.ringtone.RingtoneUploader;
 import org.telegram.messenger.utils.EphemeralMessagesHelper;
 import org.telegram.tgnet.ConnectionsManager;
@@ -3181,14 +3180,12 @@ public class MediaDataController extends BaseController {
         Utilities.stageQueue.postRunnable(() -> {
             if (cache && (res == null || BuildVars.DEBUG_PRIVATE_VERSION || Math.abs(System.currentTimeMillis() / 1000 - date) >= 60 * 60) || !cache && res == null && hash == 0) {
                 // a SIM-frozen account fails every request; checkStickers loads the set again after the unfreeze
-                if (res != null || cache || !SimBindController.isFrozen(currentAccount)) {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (res != null && hash != 0) {
-                            loadHash[type] = hash;
-                        }
-                        loadStickers(type, false, false);
-                    }, res == null && !cache ? 1000 : 0);
-                }
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (res != null && hash != 0) {
+                        loadHash[type] = hash;
+                    }
+                    loadStickers(type, false, false);
+                }, res == null && !cache ? 1000 : 0);
                 if (res == null) {
                     if (onFinish != null) {
                         onFinish.run();

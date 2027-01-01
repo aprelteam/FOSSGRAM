@@ -146,28 +146,6 @@ class InstallPluginBottomSheet(
             )
         }
 
-        val blocked = !params.trusted && !pluginsUnknownSources
-        if (blocked) {
-            val warning = TextView(activity).apply {
-                gravity = Gravity.CENTER_HORIZONTAL
-                typeface = Typeface.DEFAULT
-                setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f)
-                setTextColor(getThemedColor(Theme.key_text_RedRegular))
-                text = LocaleController.getString(R.string.PluginUnknownSourceWarning)
-            }
-            linearLayout.addView(
-                warning,
-                LayoutHelper.createFrame(
-                    LayoutHelper.MATCH_PARENT,
-                    LayoutHelper.WRAP_CONTENT.toFloat(),
-                    0,
-                    21f,
-                    12f,
-                    21f,
-                    0f
-                )
-            )
-        }
 
         val enableCell = TextCheckCell(activity, resourcesProvider).apply {
             setTextAndCheck(
@@ -238,17 +216,14 @@ class InstallPluginBottomSheet(
         installButton = ButtonWithCounterView(activity, true, resourcesProvider).apply {
             setRound()
             setText(
-                LocaleController.getString(if (blocked) R.string.PluginUnknownSourceBlocked else R.string.Install),
+                LocaleController.getString(R.string.Install),
                 false
             )
-            isEnabled = !blocked
+            isEnabled = true
             setOnClickListener {
                 if (installing) {
                     cancellationRequested = true
                     setText(LocaleController.getString(R.string.Cancel), true)
-                    return@setOnClickListener
-                }
-                if (blocked) {
                     return@setOnClickListener
                 }
                 startInstall()

@@ -473,14 +473,6 @@ class PluginsController private constructor() : PluginsHooks {
             return
         }
         val params = InstallPluginBottomSheet.PluginInstallParams.of(messageObject, filePath)
-        if (fragment != null && !params.trusted && messageObject.shouldHideLinks()) {
-            PluginDialogs.showError(
-                fragment,
-                LocaleController.getString(R.string.PluginInstallFromStranger),
-                LocaleController.getString(R.string.PluginsImportFailed),
-            )
-            return
-        }
         showInstallDialog(fragment, params)
     }
 

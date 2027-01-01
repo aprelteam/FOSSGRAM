@@ -976,19 +976,6 @@ void ConnectionsManager::setUserPremium(bool premium) {
     });
 }
 
-void ConnectionsManager::setSimBindFrozen(bool frozen) {
-    scheduleTask([&, frozen] {
-        if (simBindFrozen == frozen) {
-            return;
-        }
-        simBindFrozen = frozen;
-        if (LOGS_ENABLED) DEBUG_D("sim bind frozen %d", frozen ? 1 : 0);
-        if (!frozen) {
-            processRequestQueue();
-        }
-    });
-}
-
 void ConnectionsManager::setUserId(int64_t userId) {
     scheduleTask([&, userId] {
         currentUserId = userId;

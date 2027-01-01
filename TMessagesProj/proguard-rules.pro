@@ -1,7 +1,4 @@
--keep public class com.google.android.gms.* { public *; }
--keepnames @com.google.android.gms.common.annotation.KeepName class *
 -keepclassmembernames class * {
-    @com.google.android.gms.common.annotation.KeepName *;
 }
 
 -keep @interface androidx.annotation.Keep
@@ -61,8 +58,6 @@
     private static native <methods>;
 }
 
-# https://developers.google.com/ml-kit/known-issues#android_issues
--keep class com.google.mlkit.nl.languageid.internal.LanguageIdentificationJni { *; }
 
 # WidgetSandbox: JNI_OnLoad uses RegisterNatives; backend methods are called by native workers.
 -keep class org.telegram.utils.twidget.WidgetSandboxNative { *; }
@@ -95,6 +90,10 @@
 -keep class org.scilab.forge.jlatexmath.** { *; }
 -keep class ru.noties.jlatexmath.** { *; }
 -dontwarn org.scilab.forge.jlatexmath.**
+
+# Plugin SDK accesses Android resources through org.telegram.messenger.R via Chaquopy.
+-keep class org.telegram.messenger.R { *; }
+-keep class org.telegram.messenger.R$* { *; }
 
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize

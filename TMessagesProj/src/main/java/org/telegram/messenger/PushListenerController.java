@@ -1,6 +1,5 @@
 package org.telegram.messenger;
 
-import org.telegram.messenger.simbinding.SimBindController;
 import static org.telegram.messenger.LocaleController.getString;
 
 import android.os.SystemClock;
@@ -12,10 +11,6 @@ import androidx.annotation.IntDef;
 import androidx.annotation.Keep;
 import androidx.collection.LongSparseArray;
 
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.GoogleApiAvailability;
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -225,15 +220,6 @@ public class PushListenerController {
                     if (BuildVars.LOGS_ENABLED) {
                         FileLog.d(tag + " " + loc_key);
                     }
-                    if ("VERIFICATION".equals(loc_key) && custom.optInt("sim_bind", 0) == 1) {
-                        // a system signal, not a notification: the SIM check window of the primary session is over
-                        SimBindController.getInstance(currentAccount).onVerificationPush();
-                        // the report has to leave now, from a process whose network sleeps in the background
-                        ConnectionsManager.onInternalPushReceived(currentAccount);
-                        ConnectionsManager.getInstance(currentAccount).resumeNetworkMaybe();
-                        countDownLatch.countDown();
-                        return;
-                    }
                     switch (loc_key) {
                         case "MESSAGE_WALLET_TONCONNECT_REQUEST":
                         case "MESSAGE_WALLET_TONCONNECT_REQUEST_DAPP": {
@@ -332,14 +318,6 @@ public class PushListenerController {
                         }
                     }
 
-                    if (SimBindController.isFrozen(currentAccount)) {
-                        // a session waiting for its SIM confirmation shows no content
-                        if (BuildVars.LOGS_ENABLED) {
-                            FileLog.d(tag + " skipped: sim bind frozen");
-                        }
-                        countDownLatch.countDown();
-                        return;
-                    }
 
                     long channel_id;
                     long chat_id;
@@ -1791,83 +1769,3 @@ public class PushListenerController {
         }
         countDownLatch.countDown();
     }
-
-    @Keep
-    public interface IPushListenerServiceProvider {
-        boolean hasServices();
-        String getLogTitle();
-        void onRequestPushToken();
-        @PushType
-        int getPushType();
-    }
-
-    public final static class GooglePushListenerServiceProvider implements IPushListenerServiceProvider {
-        public final static GooglePushListenerServiceProvider INSTANCE = new GooglePushListenerServiceProvider();
-
-        private Boolean hasServices;
-
-        private GooglePushListenerServiceProvider() {}
-
-        @Override
-        public String getLogTitle() {
-            return "Google Play Services";
-        }
-
-        @Override
-        public int getPushType() {
-            return PUSH_TYPE_FIREBASE;
-        }
-
-        @Override
-        public void onRequestPushToken() {
-            String currentPushString = SharedConfig.pushString;
-            if (!TextUtils.isEmpty(currentPushString)) {
-                if (BuildVars.DEBUG_PRIVATE_VERSION && BuildVars.LOGS_ENABLED) {
-                    FileLog.d("FCM regId = " + currentPushString);
-                }
-            } else {
-                if (BuildVars.LOGS_ENABLED) {
-                    FileLog.d("FCM Registration not found.");
-                }
-            }
-            Utilities.globalQueue.postRunnable(() -> {
-                try {
-                    SharedConfig.pushStringGetTimeStart = SystemClock.elapsedRealtime();
-                    FirebaseApp.initializeApp(ApplicationLoader.applicationContext);
-                    FirebaseMessaging.getInstance().getToken()
-                            .addOnCompleteListener(task -> {
-                                SharedConfig.pushStringGetTimeEnd = SystemClock.elapsedRealtime();
-                                if (!task.isSuccessful()) {
-                                    if (BuildVars.LOGS_ENABLED) {
-                                        FileLog.d("Failed to get regid");
-                                    }
-                                    SharedConfig.pushStringStatus = "__FIREBASE_FAILED__";
-                                    PushListenerController.sendRegistrationToServer(getPushType(), null);
-                                    return;
-                                }
-                                String token = task.getResult();
-                                if (!TextUtils.isEmpty(token)) {
-                                    PushListenerController.sendRegistrationToServer(getPushType(), token);
-                                }
-                            });
-                } catch (Throwable e) {
-                    FileLog.e(e);
-                }
-            });
-        }
-
-        @Override
-        public boolean hasServices() {
-            if (hasServices == null) {
-                try {
-                    int resultCode = GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(ApplicationLoader.applicationContext);
-                    hasServices = resultCode == ConnectionResult.SUCCESS;
-                } catch (Exception e) {
-                    FileLog.e(e);
-                    hasServices = false;
-                }
-            }
-            return hasServices;
-        }
-    }
-}

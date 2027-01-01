@@ -28,6 +28,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.TextSelectionHelper;
@@ -79,6 +80,7 @@ public class RichDocumentCell extends RichBlockCell implements Theme.Colorable,
     private boolean attached;
     private boolean pressed;
     private int buttonState;
+    private boolean pendingPluginOpen;
     private StaticLayout titleLayout;
     private StaticLayout sizeLayout;
     private Delegate delegate;
@@ -116,6 +118,7 @@ public class RichDocumentCell extends RichBlockCell implements Theme.Colorable,
 
     public void bind(BlockRow row, Delegate delegate) {
         currentRow = row;
+        pendingPluginOpen = false;
         this.delegate = delegate;
         blockRtl = RichBlockChrome.rtl();
         bindBlockInset(row);
@@ -144,8 +147,8 @@ public class RichDocumentCell extends RichBlockCell implements Theme.Colorable,
         final TLRPC.TL_message message = new TLRPC.TL_message();
         message.out = true;
         message.id = -((Long) document.id).hashCode();
-        message.peer_id = new TLRPC.TL_peerUser();
-        message.from_id = new TLRPC.TL_peerUser();
+        message.peer_id = new TLGen_Peer_peerUser();
+        message.from_id = new TLGen_Peer_peerUser();
         message.from_id.user_id = message.peer_id.user_id = UserConfig.getInstance(currentAccount).getClientUserId();
         message.date = (int) (System.currentTimeMillis() / 1000);
         message.message = "";
@@ -296,14 +299,17 @@ public class RichDocumentCell extends RichBlockCell implements Theme.Colorable,
         if (isUploading()) {
             if (delegate != null) delegate.onCancelUpload(currentRow);
         } else if (buttonState == 0) {
+            pendingPluginOpen = false;
             final Activity activity = findActivity(getContext());
             if (activity != null && messageObject != null) AndroidUtilities.openForView(messageObject, activity, resourcesProvider, false);
         } else if (buttonState == 1 && document() != null) {
+            pendingPluginOpen = true;
             final MessageObject fileRefParent = delegate == null ? null : delegate.getFileRefParentObject();
             FileLoader.getInstance(currentAccount).loadFile(document(), fileRefParent != null ? fileRefParent : messageObject, 1, 1);
             buttonState = 2;
             radialProgress.setIcon(MediaActionDrawable.ICON_CANCEL, true, true);
         } else if (buttonState == 2 && document() != null) {
+            pendingPluginOpen = false;
             FileLoader.getInstance(currentAccount).cancelLoadFile(document());
             buttonState = 1;
             radialProgress.setIcon(MediaActionDrawable.ICON_DOWNLOAD, false, true);
@@ -366,8 +372,21 @@ public class RichDocumentCell extends RichBlockCell implements Theme.Colorable,
     @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); attached = true; radialProgress.setParent(this); previewImage.onAttachedToWindow(); updateButtonState(false); }
     @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); attached = false; previewImage.onDetachedFromWindow(); DownloadController.getInstance(currentAccount).removeLoadingFileObserver(this); }
     @Override public int getObserverTag() { return observerTag; }
-    @Override public void onFailedDownload(String fileName, boolean canceled) { updateButtonState(true); }
-    @Override public void onSuccessDownload(String fileName) { radialProgress.setProgress(1, true); updateButtonState(true); }
+    @Override public void onFailedDownload(String fileName, boolean canceled) { pendingPluginOpen = false; updateButtonState(true); }
+    @Override public void onSuccessDownload(String fileName) {
+        radialProgress.setProgress(1, true);
+        updateButtonState(true);
+        if (pendingPluginOpen) {
+            pendingPluginOpen = false;
+            final File file = localFile();
+            if (file != null && file.exists() && messageObject != null
+                    && by.aprelteam.fossgram.plugins.PluginsBuildConfig.getEnabled()
+                    && by.aprelteam.fossgram.plugins.PluginsController.isPlugin(file, messageObject)) {
+                final Activity activity = findActivity(getContext());
+                if (activity != null) AndroidUtilities.openForView(messageObject, activity, resourcesProvider, false);
+            }
+        }
+    }
     @Override public void onProgressUpload(String fileName, long uploadedSize, long totalSize, boolean isEncrypted) {}
     @Override public void onProgressDownload(String fileName, long downloadSize, long totalSize) { radialProgress.setProgress(totalSize <= 0 ? 0 : Math.min(1f, downloadSize / (float) totalSize), true); }
     @Override public void updateColors() { selectionPaint.setColor(Theme.getColor(Theme.key_chat_inTextSelectionHighlight, resourcesProvider)); if (caption != null) caption.applyColors(); }

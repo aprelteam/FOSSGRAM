@@ -66,7 +66,6 @@ public:
     ConnectionState getConnectionState();
     void setUserId(int64_t userId);
     void setUserPremium(bool premium);
-    void setSimBindFrozen(bool frozen);
     void switchBackend(bool restart);
     void resumeNetwork(bool partial);
     void pauseNetwork();
