@@ -57,10 +57,22 @@ class BulletinHelper:
         """Shows a simple informational bulletin with a default info icon."""
 
         def _task():
-            from org.telegram.messenger import R
-            factory, _ = cls._get_factory_and_provider(fragment)
-            b = factory.createSimpleBulletin(R.raw.info, message)
-            b.show()
+            try:
+                factory, _ = cls._get_factory_and_provider(fragment)
+                icon = 0
+                try:
+                    from java import jclass
+                    context = jclass("org.telegram.messenger.ApplicationLoader").applicationContext
+                    icon = context.getResources().getIdentifier("info", "raw", context.getPackageName())
+                except Exception:
+                    icon = 0
+                if icon:
+                    b = factory.createSimpleBulletin(icon, message)
+                else:
+                    b = factory.createSuccessBulletin(message)
+                b.show()
+            except Exception:
+                pass
 
         run_on_ui_thread(_task)
 

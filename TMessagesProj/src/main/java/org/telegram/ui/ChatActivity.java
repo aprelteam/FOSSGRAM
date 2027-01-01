@@ -43665,6 +43665,35 @@ public class ChatActivity extends BaseFragment implements
         @Override
         public void didPressImage(ChatMessageCell cell, float x, float y, boolean fullPreview) {
             MessageObject message = cell.getMessageObject();
+            if (message != null && message.getDocument() != null
+                    && (message.type == MessageObject.TYPE_FILE || message.type == MessageObject.TYPE_TEXT)
+                    && by.aprelteam.fossgram.plugins.PluginsBuildConfig.getEnabled()) {
+                boolean pluginName = by.aprelteam.fossgram.plugins.PluginsController.isPluginFileName(message.getDocumentName());
+                File pluginFile = null;
+                if (message.messageOwner != null && message.messageOwner.attachPath != null && message.messageOwner.attachPath.length() != 0) {
+                    File candidate = new File(message.messageOwner.attachPath);
+                    if (candidate.exists()) {
+                        pluginFile = candidate;
+                    }
+                }
+                if ((pluginFile == null || !pluginFile.exists()) && message.messageOwner != null) {
+                    File candidate = FileLoader.getInstance(currentAccount).getPathToMessage(message.messageOwner);
+                    if (candidate != null && candidate.exists()) {
+                        pluginFile = candidate;
+                    }
+                }
+                if (pluginFile != null && pluginFile.exists()
+                        && (pluginName || by.aprelteam.fossgram.plugins.PluginsController.isPlugin(pluginFile, message))) {
+                    by.aprelteam.fossgram.plugins.PluginsController.getInstance()
+                            .showInstallDialog(ChatActivity.this, message, pluginFile.getAbsolutePath());
+                    return;
+                }
+                if ((pluginFile == null || !pluginFile.exists()) && pluginName) {
+                    if (cell != null && cell.openPluginWhenDownloaded()) {
+                        return;
+                    }
+                }
+            }
             if (message.type == MessageObject.TYPE_STORY) {
                 if (message.messageOwner.media.storyItem != null && !(message.messageOwner.media.storyItem instanceof TL_stories.TL_storyItemDeleted)) {
                     TL_stories.StoryItem storyItem = message.messageOwner.media.storyItem;

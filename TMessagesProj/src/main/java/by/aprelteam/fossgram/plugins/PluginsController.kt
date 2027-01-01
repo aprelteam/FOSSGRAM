@@ -743,17 +743,14 @@ class PluginsController private constructor() : PluginsHooks {
         if (pluginId.isNullOrEmpty() || key.isNullOrEmpty()) {
             return
         }
-        if (!isPluginActive(pluginId)) {
-            return
+        val engine = getPluginEngine(pluginId) ?: return
+        engine.setPluginSetting(pluginId, key, value)
+        try {
+            onChangeCallback?.call(value)
+        } catch (e: Exception) {
+            FileLog.e("Error executing on_change callback for $pluginId/$key", e)
         }
-        val engine = getPluginEngine(pluginId)
-        if (engine != null) {
-            engine.setPluginSetting(pluginId, key, value)
-            try {
-                onChangeCallback?.call(value)
-            } catch (e: Exception) {
-                FileLog.e("Error executing on_change callback for $pluginId/$key", e)
-            }
+        if (isPluginActive(pluginId)) {
             loadPluginSettings(pluginId)
         }
     }
@@ -1441,6 +1438,11 @@ class PluginsController private constructor() : PluginsHooks {
                     FileLog.e(e)
                 }
             }
+        }
+
+        @JvmStatic
+        fun isPluginFileName(name: String?): Boolean {
+            return PluginFormat.isPluginName(name)
         }
 
         @JvmStatic

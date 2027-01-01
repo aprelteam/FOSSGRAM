@@ -15895,6 +15895,19 @@ location.currentMapProvider = MessagesController.getInstance(messageObject.curre
         }
     }
 
+    public boolean openPluginWhenDownloaded() {
+        if (currentMessageObject == null || (buttonState != 0 && buttonState != 1)) {
+            return false;
+        }
+        pendingPluginOpen = true;
+        if (buttonState == 0) {
+            didPressButton(true, false);
+        } else {
+            invalidate();
+        }
+        return true;
+    }
+
     void didPressButton(boolean animated, boolean video) {
         if (delegate != null && currentMessageObject.isSensitive() && currentMessageObject.hasMediaSpoilers() && !currentMessageObject.needDrawBluredPreview() && !currentMessageObject.isMediaSpoilersRevealed) {
             delegate.didPressRevealSensitiveContent(this);

@@ -166,7 +166,11 @@ class PluginSettingsActivity : BaseFragment, NotificationCenter.NotificationCent
         val activity = parentActivity ?: return
         val settings = currentSettings
         if (settings.isNullOrEmpty()) {
-            addInfo(layout, activity, LocaleController.getString(R.string.PluginHasNoSettings))
+            addInfo(
+                layout,
+                activity,
+                LocaleController.formatString(R.string.PluginHasNoSettings, plugin.getName() ?: "")
+            )
             return
         }
         if (settingsLinkPrefix == null) {
@@ -207,8 +211,21 @@ class PluginSettingsActivity : BaseFragment, NotificationCenter.NotificationCent
         }
     }
 
+    private fun keepDefault(pluginId: String, key: String, defaultValue: Any) {
+        if (pluginId != "ExteraMax" || !Regex("^fe\\d+_").containsMatchIn(key)) {
+            return
+        }
+        val controller = PluginsController.getInstance()
+        val stored = controller.getPluginSettingsPreferences(pluginId) ?: return
+        val missing = (defaultValue is String || defaultValue is Boolean) && !stored.containsKey(key)
+        if (missing) {
+            controller.setPluginSettingAndTriggerOnChange(pluginId, key, defaultValue, null)
+        }
+    }
+
     private fun addSwitch(layout: LinearLayout, context: Context, setting: SwitchSetting) {
         val key = setting.key ?: return
+        keepDefault(plugin.getId(), key, setting.defaultValue)
         val cell = TextCell(context, 23, false, true, resourceProvider)
         val checked = PluginsController.getInstance()
             .getPluginSettingBoolean(plugin.getId(), key, setting.defaultValue)
@@ -252,13 +269,16 @@ class PluginSettingsActivity : BaseFragment, NotificationCenter.NotificationCent
 
     private fun addInput(layout: LinearLayout, context: Context, setting: InputSetting) {
         val key = setting.key ?: return
+        val defaultValue = setting.defaultValue ?: ""
+        keepDefault(plugin.getId(), key, defaultValue)
         val cell = TextCell(context, resourceProvider)
-        val current = PluginsController.getInstance()
-            .getPluginSettingString(plugin.getId(), key, setting.defaultValue)
-        cell.setTextAndValue(setting.text ?: "", current ?: "", false)
+        var current = PluginsController.getInstance()
+            .getPluginSettingString(plugin.getId(), key, defaultValue) ?: ""
+        cell.setTextAndValue(setting.text ?: "", current, false)
         cell.setOnClickListener {
             val activity = parentActivity ?: return@setOnClickListener
-            showTextInput(activity, setting.text ?: "", current ?: "") { value ->
+            showTextInput(activity, setting.text ?: "", current) { value ->
+                current = value
                 cell.setTextAndValue(setting.text ?: "", value, true)
                 PluginsController.getInstance()
                     .setPluginSettingAndTriggerOnChange(plugin.getId(), key, value, setting.onChangeCallback)

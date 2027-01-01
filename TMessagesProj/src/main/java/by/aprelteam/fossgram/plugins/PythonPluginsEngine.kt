@@ -2422,7 +2422,7 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                 }
             }
 
-            class PythonSdkUpdateInfo : TLGen_help_AppUpdate_appUpdate() {
+            class PythonSdkUpdateInfo {
                 var message: TLRPC.Message? = null
                 internal var account = UserConfig.selectedAccount
                 var available = false
@@ -2433,6 +2433,11 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                 var appVersionCode: String? = null
                 var abi: String? = null
                 var signature: String? = null
+                var can_not_skip = false
+                var version: String? = null
+                var document: TLRPC.Document? = null
+                var text: String? = null
+                var entities: ArrayList<TLRPC.MessageEntity>? = null
 
                 init {
                     clear()
@@ -2451,6 +2456,8 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                     document = null
                     abi = null
                     signature = null
+                    text = null
+                    entities = null
                 }
 
                 fun canInstall(): Boolean {
