@@ -117,7 +117,7 @@ jobs:
 
       - name: Write release notes
         run: |
-          cat README.md README.be.md README.zh.md README.en.md > /tmp/release_notes.md
+          cp metadata/release_notes_standard.md /tmp/release_notes.md
 
       - name: Publish standard GitHub Release
         env:
