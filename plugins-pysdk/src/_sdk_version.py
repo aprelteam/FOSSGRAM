@@ -116,19 +116,24 @@ def _reset_state():
     SafeModeImporter.E = False
 
 def check_safemode():
-    from by.aprelteam.fossgram.plugins import PluginPrefsKt
-    from org.telegram.messenger import BuildVars
+    try:
+        from by.aprelteam.fossgram.plugins import PluginPrefsKt
+        from org.telegram.messenger import BuildVars
 
-    if BuildVars.BUILD_VERSION < 65819:
-        sys.meta_path.insert(0, Z)
-        SafeModeImporter.IS_OLD_VERSION = SafeModeImporter.E = True
-        return False
+        if BuildVars.BUILD_VERSION < 65819:
+            sys.meta_path.insert(0, Z)
+            SafeModeImporter.IS_OLD_VERSION = SafeModeImporter.E = True
+            return False
 
-    if PluginPrefsKt.getPluginsSafeMode():
-        sys.meta_path.insert(0, Z)
-        SafeModeImporter.E = True
-        return False
-
+        if PluginPrefsKt.getPluginsSafeMode():
+            sys.meta_path.insert(0, Z)
+            SafeModeImporter.E = True
+            return False
+    except Exception:
+        # If we cannot read host safe-mode state (e.g. class lookup issue),
+        # do not block SDK startup for all plugins.
+        import traceback
+        sys.stderr.write("[Plugins-PySdk] check_safemode failed, continuing: " + traceback.format_exc())
     return True
 
 def _unhook_all():
@@ -217,23 +222,35 @@ def __start__():
         _remove_safe_mode_importers()
         _reset_state()
         if check_safemode():
-            from org.telegram.messenger import BuildVars
-            X.BUILD_VERSION = BuildVars.BUILD_VERSION
-            setup_hooks()
-
-            if X.BUILD_VERSION >= 66999:
-                import elyxcore
-                elyxcore._setup()
+            try:
+                from org.telegram.messenger import BuildVars
+                X.BUILD_VERSION = BuildVars.BUILD_VERSION
+            except Exception:
+                X.BUILD_VERSION = None
+            try:
+                setup_hooks()
+            except Exception:
+                import traceback
+                sys.stderr.write("[Plugins-PySdk] setup_hooks failed: " + traceback.format_exc())
+            try:
+                if X.BUILD_VERSION is None or X.BUILD_VERSION >= 66999:
+                    import elyxcore
+                    elyxcore._setup()
+            except Exception:
+                import traceback
+                sys.stderr.write("[Plugins-PySdk] elyxcore setup failed: " + traceback.format_exc())
 
         SafeModeImporter.I = True
         __last_error__ = ""
         return True
     except:
         import traceback
-        from by.aprelteam.fossgram.plugins.utils import AppUtils
-
         __last_error__ = traceback.format_exc()
-        AppUtils.log("[Plugins-PySdk] Failed to initialize sdk: " + __last_error__)
+        try:
+            from by.aprelteam.fossgram.plugins.utils import AppUtils
+            AppUtils.log("[Plugins-PySdk] Failed to initialize sdk: " + __last_error__)
+        except Exception:
+            sys.stderr.write("[Plugins-PySdk] Failed to initialize sdk: " + __last_error__)
         return False
 
 

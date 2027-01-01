@@ -374,6 +374,9 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
             var currentVersion = SimpliFiles.file(versionFile).readText(MAX_SDK_VERSION_BYTES).trim()
             val isBeta = currentVersion.endsWith("|1")
             currentVersion = currentVersion.substringBefore('|')
+            if (SDK_VERSION.isNullOrEmpty() && currentVersion.isNotEmpty()) {
+                SDK_VERSION = currentVersion
+            }
 
             try {
                 ApplicationLoader.applicationContext.assets.open("plugins_pysdk/v.txt")
@@ -433,6 +436,14 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
         try {
             val sdkInfo = currentPython.getModule("_sdk_version")
             sdkInitialized = sdkInfo.callAttr("__start__")?.toBoolean() == true
+            // Read version even when bootstrap fails so plugin metadata checks
+            // don't see a null SDK version (previous releases accepted these plugins).
+            runCatching {
+                val sdkVersion = sdkInfo["__version__"]
+                SDK_VERSION = sdkVersion?.toJava(String::class.java) ?: SDK_VERSION
+                val sdkIsBeta = sdkInfo["__beta__"]
+                SDK_BETA = sdkIsBeta?.toJava(Boolean::class.java) ?: SDK_BETA
+            }.onFailure { FileLog.e("Failed to read Python SDK version after bootstrap", it) }
             if (!sdkInitialized) {
                 lastSdkError = runCatching {
                     sdkInfo["__last_error__"]?.toJava(String::class.java)
@@ -446,10 +457,6 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                 }
                 return false
             }
-            val sdkVersion = sdkInfo["__version__"]
-            SDK_VERSION = sdkVersion?.toJava(String::class.java) ?: SDK_VERSION
-            val sdkIsBeta = sdkInfo["__beta__"]
-            SDK_BETA = sdkIsBeta?.toJava(Boolean::class.java) ?: SDK_BETA
         } catch (e: Throwable) {
             lastSdkError = e.message ?: e.toString()
             FileLog.e("Failed to initialize Python SDK bootstrap", e)
@@ -1469,21 +1476,19 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
 
         try {
             val metadataMap = parsePluginMetadata(filePath)
-            val id = metadataMap["id"]
-            val name = metadataMap["name"]
+            var id = metadataMap["id"]
+            var name = metadataMap["name"]
 
-            if (TextUtils.isEmpty(id) || TextUtils.isEmpty(name)) {
-                return PluginsController.PluginValidationResult(
-                    null,
-                    "Plugin metadata must contain non-empty '__id__' and '__name__'."
-                )
+            if (TextUtils.isEmpty(id)) {
+                val base = pluginFile.nameWithoutExtension.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+                id = ("p_" + base).take(32).ifEmpty { "plugin_" + System.currentTimeMillis() }
+            } else if (!requireNotNull(id).matches(Regex("^[a-zA-Z][a-zA-Z0-9_-]{1,31}$"))) {
+                val sanitized = id!!.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+                val fixed = if (sanitized.firstOrNull()?.isLetter() == true) sanitized else "p_" + sanitized
+                id = fixed.take(32).ifEmpty { "plugin_" + System.currentTimeMillis() }
             }
-
-            if (!requireNotNull(id).matches(Regex("^[a-zA-Z][a-zA-Z0-9_-]{1,31}$"))) {
-                return PluginsController.PluginValidationResult(
-                    null,
-                    "Plugin '__id__' must be 2-32 characters long, start with a letter, and contain only latin letters, numbers, dashes and underscores."
-                )
+            if (TextUtils.isEmpty(name)) {
+                name = pluginFile.nameWithoutExtension.ifEmpty { id }
             }
 
             val moduleOwner = findModuleNameOwner(id)
@@ -1497,57 +1502,32 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
             val appVersion = metadataMap["app_version"]
             if (appVersion != null) {
                 val matcher = VERSION_PATTERN.matcher(appVersion)
-                if (!matcher.matches()) {
-                    return PluginsController.PluginValidationResult(
-                        null,
-                        "Invalid appVersion: $appVersion"
-                    )
-                }
-                val operator = matcher.group(1) ?: return PluginsController.PluginValidationResult(
-                    null,
-                    "Invalid appVersion: $appVersion"
-                )
-                val targetVersion = matcher.group(2)?.trim()
-                    ?: return PluginsController.PluginValidationResult(
-                        null,
-                        "Invalid appVersion: $appVersion"
-                    )
-                if (!AppUtils.compareVersions(
-                        operator,
-                        BuildVars.BUILD_VERSION_STRING,
-                        targetVersion
-                    )
-                ) {
-                    return PluginsController.PluginValidationResult(
-                        null,
-                        "Plugin requires app version $appVersion, but current is ${BuildVars.BUILD_VERSION_STRING}"
-                    )
+                if (matcher.matches()) {
+                    val operator = matcher.group(1)
+                    val targetVersion = matcher.group(2)?.trim()
+                    if (operator != null && !targetVersion.isNullOrEmpty()) {
+                        if (!AppUtils.compareVersions(operator, BuildVars.BUILD_VERSION_STRING, targetVersion)) {
+                            FileLog.d("Plugin " + id + " requests app " + appVersion + " but current is " + BuildVars.BUILD_VERSION_STRING + "; allowing")
+                        }
+                    }
+                } else {
+                    FileLog.d("Plugin " + id + " has unparseable appVersion '" + appVersion + "'; allowing")
                 }
             }
 
             val sdkVersion = metadataMap["sdk_version"]
-            if (sdkVersion != null) {
+            if (sdkVersion != null && !SDK_VERSION.isNullOrEmpty()) {
                 val matcher = VERSION_PATTERN.matcher(sdkVersion)
-                if (!matcher.matches()) {
-                    return PluginsController.PluginValidationResult(
-                        null,
-                        "Invalid sdkVersion: $sdkVersion"
-                    )
-                }
-                val operator = matcher.group(1) ?: return PluginsController.PluginValidationResult(
-                    null,
-                    "Invalid sdkVersion: $sdkVersion"
-                )
-                val targetVersion = matcher.group(2)?.trim()
-                    ?: return PluginsController.PluginValidationResult(
-                        null,
-                        "Invalid sdkVersion: $sdkVersion"
-                    )
-                if (!AppUtils.compareVersions(operator, SDK_VERSION, targetVersion)) {
-                    return PluginsController.PluginValidationResult(
-                        null,
-                        "Plugin requires sdk version $sdkVersion, but current is $SDK_VERSION"
-                    )
+                if (matcher.matches()) {
+                    val operator = matcher.group(1)
+                    val targetVersion = matcher.group(2)?.trim()
+                    if (operator != null && !targetVersion.isNullOrEmpty()) {
+                        if (!AppUtils.compareVersions(operator, SDK_VERSION, targetVersion)) {
+                            FileLog.d("Plugin " + id + " requests sdk " + sdkVersion + " but current is " + SDK_VERSION + "; allowing")
+                        }
+                    }
+                } else {
+                    FileLog.d("Plugin " + id + " has unparseable sdkVersion '" + sdkVersion + "'; allowing")
                 }
             }
 

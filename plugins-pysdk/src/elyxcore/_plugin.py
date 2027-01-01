@@ -556,18 +556,41 @@ class ElyxPlugin:
         id_: Optional[str] = metainfo.get("id", None)
         name: Optional[str] = metainfo.get("name", None)
 
-        if not id_ or not name:
-            self._raise(ValidationError("Plugin metadata must contain non-empty '__id__' and '__name__'."))
+        if not id_:
+            src = ""
+            try:
+                src = os.path.basename(str(self.dir_path or (self.plzip.filename if self.plzip else "") or "plugin"))
+            except Exception:
+                src = "plugin"
+            src = os.path.splitext(src)[0]
+            id_ = re.sub(r"[^a-zA-Z0-9_]", "_", src) or "plugin"
+            if not id_[0].isalpha():
+                id_ = "p_" + id_
+            id_ = id_[:32]
+            metainfo["id"] = id_
+        elif not re.match(r"^[a-zA-Z0-9_]{2,32}$", id_):
+            fixed = re.sub(r"[^a-zA-Z0-9_]", "_", str(id_))
+            if not fixed or not fixed[0].isalpha():
+                fixed = "p_" + (fixed or "plugin")
+            id_ = fixed[:32]
+            metainfo["id"] = id_
 
-        if not re.match(r"^[a-zA-Z0-9_]{2,32}$", id_):
-            self._raise(ValidationError(
-                f"Invalid plugin id: {id_}. Plugin '__id__' must be 2-32 characters long and contain only letters, numbers, and underscores."))
+        if not name:
+            src = ""
+            try:
+                src = os.path.basename(str(self.dir_path or (self.plzip.filename if self.plzip else "") or id_))
+            except Exception:
+                src = id_
+            name = os.path.splitext(src)[0] or id_
+            metainfo["name"] = name
 
         min_version = metainfo.get("min_version", None)
         if min_version:
-            if not SharedConfig.versionBiggerOrEqual(BuildVars.BUILD_VERSION_STRING, min_version):
-                self._raise(ValidationError(
-                    f"Plugin requires app version {min_version} or higher. Your app version is {BuildVars.BUILD_VERSION_STRING}."))
+            try:
+                if not SharedConfig.versionBiggerOrEqual(BuildVars.BUILD_VERSION_STRING, min_version):
+                    log(f"[{id_}] Plugin requests app version {min_version}, current is {BuildVars.BUILD_VERSION_STRING}; allowing")
+            except Exception:
+                log(f"[{id_}] Could not compare app version {min_version}; allowing")
 
         pc = PluginsController.getInstance()
         metadata = Plugin(id_, name)

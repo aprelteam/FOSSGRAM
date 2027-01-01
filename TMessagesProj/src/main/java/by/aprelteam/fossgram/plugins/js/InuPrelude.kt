@@ -675,7 +675,12 @@ internal object InuPrelude {
 
     var unsupported = function (name) {
         return function () {
-            throw new Error('inu.' + name + ' is not available in the FOSSGRAM JavaScript runtime');
+            // Do not crash plugins that probe optional Inugram APIs.
+            // Return undefined/null-like no-op so callers can feature-detect.
+            if (typeof console !== 'undefined' && console.warn) {
+                console.warn('inu.' + name + ' is not available in the FOSSGRAM JavaScript runtime');
+            }
+            return undefined;
         };
     };
 

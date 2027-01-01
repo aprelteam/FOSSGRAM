@@ -95,6 +95,16 @@
 -keep class org.telegram.messenger.R { *; }
 -keep class org.telegram.messenger.R$* { *; }
 
+# Plugin engine / Python & JS SDK: Chaquopy and QuickJS access these classes by reflection/name.
+-keep class by.aprelteam.fossgram.** { *; }
+-keep interface by.aprelteam.fossgram.** { *; }
+-keep enum by.aprelteam.fossgram.** { *; }
+-keep class com.exteragram.hook.** { *; }
+-keep class com.exteragram.xposed.** { *; }
+-keep class com.exteragram.messenger.** { *; }
+-keep class de.robv.android.xposed.** { *; }
+-keep class com.chaquo.python.** { *; }
+
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize
 #-dontobfuscate
