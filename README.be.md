@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="metadata/code.svg" width="72" alt="FOSSGRAM">
 </p>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aprelteam/FOSSGRAM/releases"><img src="https://img.shields.io/badge/version-13.4.6%20(74219)-6e7781?labelColor=6e7781" alt="version"></a>
+  <a href="https://github.com/aprelteam/FOSSGRAM/releases"><img src="https://img.shields.io/badge/version-13.5.0%20(74949)-6e7781?labelColor=6e7781" alt="version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-6e7781?labelColor=6e7781" alt="license"></a>
 </p>
 
@@ -44,7 +44,7 @@
 
 | | |
 |---|---|
-| **Версія** | 13.4.6 (74219) |
+| **Версія** | 13.5.0 (74949) |
 | **Пакет** | `by.aprelteam.fossgram` |
 | **Ліцэнзія** | GPL-2.0 |
 | **Мінімальная версія Android** | 7.0 (API 24) |
@@ -58,8 +58,8 @@
 
 | Зборка | Плагіны | Файл рэлізу |
 |---|---|---|
-| **Standard** | не | `FOSSGRAM.v13.4.6.74219.apk` |
-| **Plugins** | так | `FOSSGRAM.v13.4.6.74219.-.plugin.alpha.apk` |
+| **Standard** | не | `FOSSGRAM.v13.5.0.74949.apk` |
+| **Plugins** | так | `FOSSGRAM.v13.5.0.74949.Plugins.Test.apk` |
 
 Абедзве збіраюцца з аднаго зыходнага кода. Standard-зборка не ўтрымлівае Python SDK, hook-бібліятэк і мэнэджар плагінаў.
 
@@ -171,9 +171,10 @@ Workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) збі
 ### Праверка рэлізу
 
 ```bash
-apksigner verify --print-certs "FOSSGRAM.v13.4.6.74219.apk"
-sha256sum "FOSSGRAM.v13.4.6.74219.apk"
+apksigner verify --print-certs "FOSSGRAM.v13.5.0.74949.apk"
+sha256sum "FOSSGRAM.v13.5.0.74949.apk"
 ```
 
 APK падпісаны рэлізным keystore праекта; сертыфікат мусіць змяшчаць
 `CN=Oleg Aprel, O=Aprel Team`.
+
