@@ -96,6 +96,10 @@
 -keep class org.telegram.messenger.R$* { *; }
 
 # Plugin engine / Python & JS SDK: Chaquopy and QuickJS access these classes by reflection/name.
+# Plugins resolve Java/Telegram classes by name at runtime, so keep names stable.
+-keep class org.telegram.** { *; }
+-keep interface org.telegram.** { *; }
+-keep enum org.telegram.** { *; }
 -keep class by.aprelteam.fossgram.** { *; }
 -keep interface by.aprelteam.fossgram.** { *; }
 -keep enum by.aprelteam.fossgram.** { *; }
