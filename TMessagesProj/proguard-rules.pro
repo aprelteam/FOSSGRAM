@@ -109,6 +109,8 @@
 -keep class de.robv.android.xposed.** { *; }
 -keep class org.mvel2.** { *; }
 -dontwarn javax.script.**
+-dontwarn java.awt.**
+-dontwarn javax.imageio.**
 
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize
