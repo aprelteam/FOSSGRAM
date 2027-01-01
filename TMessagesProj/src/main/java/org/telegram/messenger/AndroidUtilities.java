@@ -4415,10 +4415,14 @@ public class AndroidUtilities {
                 && by.aprelteam.fossgram.plugins.PluginsBuildConfig.getEnabled()
                 && by.aprelteam.fossgram.plugins.PluginsController.isPlugin(f, message)) {
             BaseFragment fragment = activity instanceof LaunchActivity ? LaunchActivity.getSafeLastFragment() : null;
-            if (fragment != null) {
-                by.aprelteam.fossgram.plugins.PluginsController.getInstance().showInstallDialog(fragment, message, f.getAbsolutePath());
-                return true;
+            if (fragment == null && LaunchActivity.instance != null && LaunchActivity.instance.getActionBarLayout() != null) {
+                fragment = LaunchActivity.instance.getActionBarLayout().getLastFragment();
             }
+            if (fragment == null) {
+                fragment = LaunchActivity.getSafeLastFragment();
+            }
+            by.aprelteam.fossgram.plugins.PluginsController.getInstance().showInstallDialog(fragment, message, f.getAbsolutePath());
+            return true;
         }
         String mimeType = message.type == MessageObject.TYPE_FILE || message.type == MessageObject.TYPE_TEXT ? message.getMimeType() : null;
         return openForView(f, message.getFileName(), mimeType, activity, resourcesProvider, restrict);

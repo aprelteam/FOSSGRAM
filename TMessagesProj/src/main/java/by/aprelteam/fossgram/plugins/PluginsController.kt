@@ -496,9 +496,17 @@ class PluginsController private constructor() : PluginsHooks {
         fragment: BaseFragment?,
         params: InstallPluginBottomSheet.PluginInstallParams?
     ) {
-        if (fragment == null || !AndroidUtilities.isActivityRunning(fragment.parentActivity) || params == null || params.filePath.isEmpty()) {
+        var targetFragment = fragment
+        if (targetFragment == null) {
+            targetFragment = LaunchActivity.getSafeLastFragment()
+        }
+        if (targetFragment == null && LaunchActivity.instance != null && LaunchActivity.instance.getActionBarLayout() != null) {
+            targetFragment = LaunchActivity.instance.getActionBarLayout().getLastFragment()
+        }
+        if (targetFragment == null || !AndroidUtilities.isActivityRunning(targetFragment.parentActivity) || params == null || params.filePath.isEmpty()) {
             return
         }
+        val fragment = targetFragment
 
         val originalFile = File(params.filePath)
         if (!originalFile.isFile) {

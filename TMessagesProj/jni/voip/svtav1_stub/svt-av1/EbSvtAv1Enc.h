@@ -8,7 +8,33 @@ extern "C" {
 #define EB_ErrorNone 0
 typedef uint8_t EbBool;
 typedef struct EbComponentType EbComponentType;
-typedef struct EbPrivDataNode { void *node; uint32_t size; struct EbPrivDataNode *next; } EbPrivDataNode;
+
+typedef enum {
+    PRIVATE_DATA = 0,
+    RATE_CHANGE_EVENT = 1,
+    FRAME_RATE_CHANGE_EVENT = 2,
+    KEY_FRAME_REQUEST_EVENT = 3,
+    EOS_EVENT = 4,
+    SCENE_CHANGE_EVENT = 5
+} PRIV_DATA_TYPE;
+
+typedef struct EbPrivDataNode {
+    uint32_t node_type;
+    void *data;
+    uint32_t size;
+    struct EbPrivDataNode *next;
+} EbPrivDataNode;
+
+typedef struct SvtAv1RateInfo {
+    uint64_t seq_qp;
+    uint64_t target_bit_rate;
+} SvtAv1RateInfo;
+
+typedef struct SvtAv1FrameRateInfo {
+    uint32_t frame_rate_numerator;
+    uint32_t frame_rate_denominator;
+} SvtAv1FrameRateInfo;
+
 typedef struct EbBufferHeaderType {
     uint32_t size;
     uint8_t *p_buffer;
@@ -21,6 +47,7 @@ typedef struct EbBufferHeaderType {
     void *metadata;
     EbPrivDataNode *p_app_private;
     void *wrapper_ptr;
+    uint32_t temporal_layer_index;
 } EbBufferHeaderType;
 typedef struct EbSvtIOFormat {
     uint32_t width; uint32_t height;
@@ -82,8 +109,9 @@ typedef struct EbSvtAv1EncConfiguration {
 #define EB_AV1_KEY_PICTURE 1
 #define EB_CR_FULL_RANGE 1
 #define SVT_AV1_RC_MODE_CBR 2
+#define LOW_DELAY 1
 #define EB_BUFFERFLAG_EOS 0x00000001
-static inline int svt_av1_enc_init_handle(EbComponentType **p_handle, void *p_app_data, EbSvtAv1EncConfiguration *config_ptr) { (void)p_handle; (void)p_app_data; (void)config_ptr; return 0; }
+static inline int svt_av1_enc_init_handle(EbComponentType **p_handle, EbSvtAv1EncConfiguration *config_ptr) { (void)p_handle; (void)config_ptr; return 0; }
 static inline int svt_av1_enc_set_parameter(EbComponentType *svt_enc_component, EbSvtAv1EncConfiguration *config_ptr) { (void)svt_enc_component; (void)config_ptr; return 0; }
 static inline int svt_av1_enc_init(EbComponentType *svt_enc_component) { (void)svt_enc_component; return 0; }
 static inline int svt_av1_enc_send_picture(EbComponentType *svt_enc_component, EbBufferHeaderType *p_buffer) { (void)svt_enc_component; (void)p_buffer; return 0; }
